@@ -2,64 +2,101 @@
 <html>
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dalicco NGL</title>
+<title>Dalicco NGL - Hyper Blue</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#0f0f12;color:#fff;min-height:100vh}
-.wrap{max-width:480px;margin:0 auto;padding:24px 16px}
-.logo{font-size:28px;font-weight:900;text-align:center} .logo span{color:#ff2e88}
-.card{background:#1c1c22;border-radius:20px;padding:20px;margin-top:16px}
-input,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;margin:8px 0;font-size:16px}
-button{width:100%;padding:14px;border:0;border-radius:12px;background:#ff2e88;color:#fff;font-weight:800;font-size:16px;cursor:pointer;margin-top:8px}
-button.sec{background:#333}.msg{background:#111;border:1px solid #333;padding:12px;border-radius:12px;margin:10px 0}
-.small{font-size:13px;color:#aaa;text-align:center;margin-top:10px}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui;background:#020617;color:#fff;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(600px 300px at 20% 0%,#2563eb55,transparent),radial-gradient(600px 300px at 90% 20%,#06b6d455,transparent),radial-gradient(500px 400px at 50% 100%,#7c3aed44,transparent);pointer-events:none}
+.wrap{max-width:480px;margin:0 auto;padding:22px 16px;position:relative}
+.logo{font-size:38px;font-weight:900;text-align:center;letter-spacing:-1px;text-shadow:0 0 20px #3b82f6,0 0 40px #06b6d4}
+.logo span{background:linear-gradient(90deg,#3b82f6,#06b6d4,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.badge{text-align:center;background:linear-gradient(90deg,#2563eb,#06b6d4);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:800;display:block;width:fit-content;margin:10px auto;box-shadow:0 0 20px #2563eb}
+.card{background:rgba(15,23,42,.9);border:1px solid #1e40af;border-radius:22px;padding:20px;margin-top:16px;box-shadow:0 0 30px #1e40af55;backdrop-filter:blur(10px)}
+.channel{background:linear-gradient(90deg,#7c3aed,#a855f7,#ec4899);border-radius:22px;padding:18px;margin-top:16px;text-align:center;box-shadow:0 0 30px #a855f788}
+.channel h3{margin:0;font-size:20px}
+.channel p{margin:6px 0 12px;color:#e9d5ff;font-size:14px}
+.channel a{display:block;background:#fff;color:#7c3aed;padding:14px;border-radius:14px;font-weight:900;text-decoration:none;font-size:16px}
+h3{margin:0 0 8px}
+input,textarea{width:100%;padding:14px;border-radius:14px;border:2px solid #1e40af;background:#020617;color:#fff;margin:8px 0;font-size:16px;outline:none}
+input:focus,textarea:focus{border-color:#06b6d4;box-shadow:0 0 15px #06b6d4}
+button{width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(90deg,#2563eb,#06b6d4);color:#fff;font-weight:900;font-size:16px;cursor:pointer;margin-top:8px;box-shadow:0 0 20px #2563eb88;letter-spacing:.3px}
+button:active{transform:scale(.97)}
+button.sec{background:#0f172a;border:1px solid #334155;box-shadow:none}
+button.green{background:linear-gradient(90deg,#16a34a,#22c55e);box-shadow:0 0 20px #22c55e88}
+button.purple{background:linear-gradient(90deg,#7c3aed,#a855f7);box-shadow:0 0 20px #a855f788}
+.msg{background:#020617;border:1px solid #1e40af;padding:14px;border-radius:14px;margin:10px 0}
+.small{font-size:13px;color:#93c5fd;text-align:center;margin-top:10px}
+.linkbox{background:#020617;border:2px dashed #06b6d4;padding:14px;border-radius:14px;word-break:break-all;text-align:center;font-weight:800;margin:12px 0;color:#7dd3fc;box-shadow:0 0 15px #06b6d455}
+.hyper{font-size:22px;text-align:center;margin:8px 0}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="logo">DALICCO<span> NGL</span></div>
-<div class="small">Send anonymous messages • South Africa</div>
+<div class="logo">DALICCO <span>NGL</span></div>
+<span class="badge">⚡ HYPER BLUE • SOUTH AFRICA ⚡</span>
+<div class="hyper">💙⚡🔵 SEND ANONYMOUS ⚡🔵💙</div>
+
+<div class="channel">
+<h3>𝐈𝐧𝐤 & 𝐓𝐡𝐨𝐮𝐠𝐡𝐭𝐬 💜</h3>
+<p>Follow my WhatsApp Channel for daily thoughts, quotes & vibes</p>
+<a href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW CHANNEL 💜</a>
+</div>
+
 <div id="home" class="card">
-<h3>Create your link</h3>
+<h3>🚀 Create your link</h3>
 <input id="u" placeholder="username e.g dalicco">
-<input id="dn" placeholder="display name e.g Dalicco">
-<input id="pw" type="password" placeholder="choose a password to see inbox">
-<button onclick="signup()">Create my link</button>
+<input id="dn" placeholder="display name">
+<input id="pw" type="password" placeholder="choose password to see inbox">
+<button onclick="signup()">⚡ CREATE MY LINK ⚡</button>
 <div id="out"></div>
 </div>
 <div class="card">
-<h3>Already have link? Login to inbox</h3>
+<h3>🔐 Already have link? Login</h3>
 <input id="lu" placeholder="username">
 <input id="lpw" type="password" placeholder="password">
 <button class="sec" onclick="login()">Open my inbox</button>
 </div>
 <div id="inbox" class="card" style="display:none">
 <h3 id="inboxTitle">Inbox</h3>
-<div id="msgs"></div>
-<button class="sec" onclick="loadInbox()">Refresh</button>
-<button onclick="copyLink()">Copy my link</button>
+<p style="text-align:center">Your link - share this everywhere:</p>
+<div id="myLinkBox" class="linkbox"></div>
+<button onclick="copyLink()">📋 Copy my link</button>
+<button class="green" onclick="shareWA()">Share on WhatsApp</button>
+<button class="purple" onclick="shareTikTok()">Copy for TikTok Bio</button>
+<div class="channel" style="margin-top:16px">
+<h3>𝐈𝐧𝐤 & 𝐓𝐡𝐨𝐮𝐠𝐡𝐭𝐬 💜</h3>
+<p>Share my channel too!</p>
+<a href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW CHANNEL 💜</a>
 </div>
+<div id="msgs" style="margin-top:16px"></div>
+<button class="sec" onclick="loadInbox()">Refresh inbox</button>
+</div>
+<p class="small">Dalicco NGL • Hyper Blue • 100% Anonymous • Made in SA 🇿🇦</p>
 </div>
 <script>
 const SUPABASE_URL="https://hcrfeckawlyfwkgkzoap.supabase.co";
 const SUPABASE_KEY="sb_publishable_B3rmED94lK_mn8oToE3-MA_TkMRW-ME";
 const H={"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=representation"};
 let ME=null;
+function makeLink(u){ return location.origin+location.pathname+"?u="+u; }
+function showLinkArea(u){
+ let link=makeLink(u);
+ document.getElementById('out').innerHTML='<p style="text-align:center;font-weight:900;color:#38bdf8">✅ YOUR LINK IS READY!</p><div class="linkbox">'+link+'</div><button onclick="navigator.clipboard.writeText(\''+link+'\');alert(\'Copied! Now paste it in WhatsApp / TikTok\')">📋 Copy my link</button><button class="green" onclick="window.open(\'https://wa.me/?text=\'+encodeURIComponent(\'Send me anonymous messages 💙⚡ 👉 \'+link))">Share on WhatsApp</button><p class="small">Copy this link and paste it in your WhatsApp Status / TikTok Bio / IG Bio.</p>';
+}
 async function signup(){
  let username=document.getElementById('u').value.trim().toLowerCase();
  let dn=document.getElementById('dn').value.trim()||username;
  let pw=document.getElementById('pw').value;
  if(!username||!pw) return alert('Fill username + password');
  let r=await fetch(SUPABASE_URL+"/rest/v1/users",{method:"POST",headers:H,body:JSON.stringify({username,display_name:dn,password:pw})});
- if(!r.ok) return alert('Username taken, try another');
+ if(!r.ok) return alert('Username taken! Try another, or Login below.');
  ME={username,password:pw};
- let link=location.origin+location.pathname+"?u="+username;
- document.getElementById('out').innerHTML=`<p>Your link:</p><b>${link}</b><br><button onclick="navigator.clipboard.writeText('${link}');alert('Copied!')">Copy Link</button><p>Share it on WhatsApp / TikTok / IG</p>`;
- showInbox(username);
+ showLinkArea(username); showInbox(username);
 }
 async function login(){
  let u=document.getElementById('lu').value.trim().toLowerCase();
  let pw=document.getElementById('lpw').value;
- let r=await fetch(SUPABASE_URL+`/rest/v1/users?username=eq.${u}&password=eq.${pw}`,{headers:H});
+ let r=await fetch(SUPABASE_URL+"/rest/v1/users?username=eq."+u+"&password=eq."+pw,{headers:H});
  let j=await r.json();
  if(!j.length) return alert('Wrong username/password');
  ME={username:u,password:pw}; showInbox(u);
@@ -67,26 +104,29 @@ async function login(){
 function showInbox(u){
  document.getElementById('inbox').style.display='block';
  document.getElementById('inboxTitle').innerText='Inbox @'+u;
+ document.getElementById('myLinkBox').innerText=makeLink(u);
  loadInbox();
  document.getElementById('inbox').scrollIntoView();
 }
 async function loadInbox(){
  if(!ME) return;
- let r=await fetch(SUPABASE_URL+`/rest/v1/messages?to_username=eq.${ME.username}&order=created_at.desc`,{headers:H});
+ let r=await fetch(SUPABASE_URL+"/rest/v1/messages?to_username=eq."+ME.username+"&order=created_at.desc",{headers:H});
  let j=await r.json();
- document.getElementById('msgs').innerHTML=j.length?j.map(m=>`<div class="msg">${m.text}<div class="small">${new Date(m.created_at).toLocaleString()}</div></div>`).join(''):'No messages yet. Share your link!';
+ document.getElementById('msgs').innerHTML=j.length?j.map(m=>'<div class="msg">'+m.text+'<div class="small">'+new Date(m.created_at).toLocaleString()+'</div></div>').join(''):'No messages yet. Share your link!';
 }
-function copyLink(){ let link=location.origin+location.pathname+"?u="+ME.username; navigator.clipboard.writeText(link); alert('Copied! '+link); }
+function copyLink(){ let l=makeLink(ME.username); navigator.clipboard.writeText(l); alert('Copied! ✅\n\n'+l); }
+function shareWA(){ let l=makeLink(ME.username); window.open('https://wa.me/?text='+encodeURIComponent('Send me anonymous messages 💙⚡ 👉 '+l)); }
+function shareTikTok(){ let l=makeLink(ME.username); navigator.clipboard.writeText(l); alert('Copied for TikTok! Go to TikTok > Edit Profile > Bio > Paste'); }
 let params=new URLSearchParams(location.search);
 let target=params.get('u');
 if(target){
- document.getElementById('home').innerHTML=`<h2>Send anonymous to @${target}</h2><textarea id="m" rows="4" placeholder="Type your anonymous message..."></textarea><button onclick="sendMsg()">Send Anonymously</button><p class="small">Dalicco NGL • 100% Anonymous</p>`;
+ document.getElementById('home').innerHTML='<h2 style="text-align:center">💙 Send anonymous to @'+target+'</h2><div class="hyper">⚡🔵⚡</div><textarea id="m" rows="4" placeholder="Type your anonymous message..."></textarea><button onclick="sendMsg()">⚡ SEND ANONYMOUSLY ⚡</button><div class="channel"><h3>𝐈𝐧𝐤 & 𝐓𝐡𝐨𝐮𝐠𝐡𝐭𝐬 💜</h3><p>Follow before you go 👀</p><a href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW CHANNEL 💜</a></div><p class="small">Dalicco NGL • Hyper Blue • 100% Anonymous</p>';
 }
 async function sendMsg(){
  let text=document.getElementById('m').value.trim();
  if(!text) return alert('Type a message');
  let r=await fetch(SUPABASE_URL+"/rest/v1/messages",{method:"POST",headers:H,body:JSON.stringify({to_username:target,text})});
- if(r.ok) alert('Sent! 🔥'); else alert('Failed to send');
+ if(r.ok) alert('Sent! 🔥💙'); else alert('Failed');
  document.getElementById('m').value='';
 }
 </script>
