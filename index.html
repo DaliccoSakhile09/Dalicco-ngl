@@ -31,7 +31,6 @@ button.smallbtn{padding:11px;font-size:14px}
 .profilebox{background:#020617;border:1px solid #334155;padding:16px;border-radius:16px;margin:12px 0;text-align:center}
 .avatar{width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid #7c3aed;background:#1e293b;display:block;margin:0 auto 10px;font-size:44px;line-height:84px;text-align:center}
 .socialbtn{display:inline-block;background:#334155;color:#fff;padding:10px 14px;border-radius:20px;text-decoration:none;font-weight:700;font-size:13px;margin:4px}
-/* BARS - 2x2 GRID, FIXED: closed bars stay small, open bar goes full width */
 .catGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0;align-items:start}
 .catwrap{border-radius:16px;overflow:hidden;border:1px solid #334155;background:#020617;height:fit-content;align-self:start}
 .catwrap.open{grid-column:span 2}
@@ -187,7 +186,23 @@ async function saveProfile(){
   }catch(e){ alert('Save failed: '+e.message); }
 }
 function copyCatLink(k){ navigator.clipboard.writeText(makeLink(ME.username,k)); alert('Link copied for '+CATS[k].name+' ✅\nPaste it on your Status'); }
-function shareCatLink(k){ let c=CATS[k]; let msg=c.emoji+' '+c.name+' - Dalicco Q&A\n\n'+c.prompt+'\n\n'+makeLink(ME.username,k)+'\n\nFollow Ink & Thoughts:\nhttps://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D'; window.open('https://wa.me/?text='+encodeURIComponent(msg)); }
+// NEW SHARE - WITH PROFILE, NO CHANNEL LINK
+function shareCatLink(k){
+  let c=CATS[k];
+  let name = ME.display_name || '@'+ME.username;
+  let bio = ME.bio || 'Ask me anything, be honest 😏';
+  let socials = '';
+  if(ME.instagram) socials += '📸 IG: @' + ME.instagram.replace('@','') + '\n';
+  if(ME.tiktok) socials += '🎵 TikTok: @' + ME.tiktok.replace('@','') + '\n';
+  let msg = c.emoji + ' ' + c.name + ' - Dalicco Q&A\n\n'
+    + '👤 ' + name + ' (@' + ME.username + ')\n'
+    + bio + '\n'
+    + (socials ? socials + '\n' : '')
+    + c.prompt + '\n\n'
+    + '👇 Tap my link to send yours:\n'
+    + makeLink(ME.username,k);
+  window.open('https://wa.me/?text='+encodeURIComponent(msg));
+}
 function showInbox(){
   document.getElementById('main').innerHTML=`
   <div class="card">
@@ -280,4 +295,4 @@ if(target){ renderSendPage(); } else { showMain(); }
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('./sw.js'); }
 </script>
 </body>
-</html> 
+</html>
