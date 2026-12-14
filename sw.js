@@ -1,4 +1,4 @@
-const CACHE = "dalicco-qa-v1";
+const CACHE = "dalicco-qa-latest";
 const FILES = ["./", "./index.html", "./manifest.json", "./icon.jpg"];
 
 self.addEventListener("install", (e) => {
@@ -12,11 +12,14 @@ self.addEventListener("activate", (e) => {
 });
 
 self.addEventListener("fetch", (e) => {
+  // Try internet FIRST, so you always get LATEST code. Only use cache if offline.
   e.respondWith(
-    caches.match(e.request).then((cached) => {
-      return cached || fetch(e.request).then((res) => {
-        return res;
-      }).catch(() => caches.match("./index.html"));
+    fetch(e.request).then((res) => {
+      return res;
+    }).catch(() => {
+      return caches.match(e.request).then((cached) => {
+        return cached || caches.match("./index.html");
+      });
     })
   );
 });
