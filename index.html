@@ -37,8 +37,8 @@ button.smallbtn{padding:11px;font-size:14px}
 <body>
 <div id="main"></div>
 <script>
-const SUPABASE_URL="PASTE_YOUR_SUPABASE_URL_HERE";
-const SUPABASE_KEY="PASTE_YOUR_SUPABASE_ANON_KEY_HERE";
+const SUPABASE_URL="https://hcrfeckawlyfwkgkzoap.supabase.co";
+const SUPABASE_KEY="PASTE_YOUR_SB_PUBLISHABLE_KEY_HERE";
 const H={"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=representation"};
 let ME=JSON.parse(localStorage.getItem('dalicco_user')||'null');
 let params=new URLSearchParams(location.search);
@@ -102,6 +102,7 @@ function showLogin(){
     <h2>🔐 Log In</h2>
     <input id="li_u" placeholder="Username">
     <input id="li_p" type="password" placeholder="Password">
+    <p id="loginError" style="color:#f87171;text-align:center;font-size:14px"></p>
     <button onclick="doLogin()">LOG IN ⚡</button>
     <button class="purple" onclick="showMain()">BACK TO MENU</button>
   </div>`;
@@ -111,19 +112,37 @@ async function doSignup(){
   let p=document.getElementById('su_p').value;
   if(!u||!p) return alert('Fill username + password');
   if(u.includes(' ')) return alert('No spaces in username');
-  let r=await fetch(SUPABASE_URL+"/rest/v1/users",{method:"POST",headers:H,body:JSON.stringify({username:u,password:p})});
-  if(!r.ok) return alert('That username is taken, try another');
-  ME={username:u,password:p}; localStorage.setItem('dalicco_user',JSON.stringify(ME));
-  showCategories();
+  if(SUPABASE_KEY.includes('PASTE_YOUR')) return alert('Supabase key not set! Paste your sb_publishable key at top of file');
+  try{
+    let r=await fetch(SUPABASE_URL+"/rest/v1/users",{method:"POST",headers:H,body:JSON.stringify({username:u,password:p})});
+    if(!r.ok){
+      let txt=await r.text();
+      return alert('Signup failed: '+(txt||'That username is taken, try another'));
+    }
+    ME={username:u,password:p}; localStorage.setItem('dalicco_user',JSON.stringify(ME));
+    showCategories();
+  }catch(e){ alert('Signup failed - check internet / Supabase URL. Error: '+e.message); }
 }
 async function doLogin(){
   let u=document.getElementById('li_u').value.trim().toLowerCase();
   let p=document.getElementById('li_p').value;
-  let r=await fetch(SUPABASE_URL+"/rest/v1/users?username=eq."+u+"&password=eq."+encodeURIComponent(p),{headers:H});
-  let j=await r.json();
-  if(!j.length) return alert('Wrong username or password');
-  ME=j[0]; localStorage.setItem('dalicco_user',JSON.stringify(ME));
-  showCategories();
+  if(!u||!p) return alert('Fill username + password');
+  if(SUPABASE_KEY.includes('PASTE_YOUR')) return alert('Supabase key not set! Paste your sb_publishable key at top of file');
+  try{
+    let r=await fetch(SUPABASE_URL+"/rest/v1/users?username=eq."+u+"&password=eq."+encodeURIComponent(p),{headers:H});
+    if(!r.ok){
+      let txt=await r.text();
+      return alert('Login failed: '+txt);
+    }
+    let j=await r.json();
+    if(!j.length){
+      let el=document.getElementById('loginError');
+      if(el) el.innerText='Wrong username or password';
+      return alert('Wrong username or password');
+    }
+    ME=j[0]; localStorage.setItem('dalicco_user',JSON.stringify(ME));
+    showCategories();
+  }catch(e){ alert('Login failed - check internet / Supabase URL. Error: '+e.message); }
 }
 function logout(){ localStorage.removeItem('dalicco_user'); ME=null; showMain(); }
 
@@ -164,11 +183,13 @@ async function saveProfile(){
     instagram: document.getElementById('ep_ig').value.trim().replace('@',''),
     tiktok: document.getElementById('ep_tt').value.trim().replace('@','')
   };
-  let r=await fetch(SUPABASE_URL+"/rest/v1/users?username=eq."+ME.username,{method:"PATCH",headers:H,body:JSON.stringify(body)});
-  if(!r.ok) return alert('Could not save. Did you run the SQL for new columns?');
-  ME={...ME,...body}; localStorage.setItem('dalicco_user',JSON.stringify(ME));
-  alert('Profile saved ✅');
-  showCategories();
+  try{
+    let r=await fetch(SUPABASE_URL+"/rest/v1/users?username=eq."+ME.username,{method:"PATCH",headers:H,body:JSON.stringify(body)});
+    if(!r.ok) return alert('Could not save. Did you run the SQL for new columns? Error: '+await r.text());
+    ME={...ME,...body}; localStorage.setItem('dalicco_user',JSON.stringify(ME));
+    alert('Profile saved ✅');
+    showCategories();
+  }catch(e){ alert('Save failed: '+e.message); }
 }
 
 function copyCatLink(k){ navigator.clipboard.writeText(makeLink(ME.username,k)); alert('Link copied for '+CATS[k].name+' ✅\nPaste it on your Status'); }
@@ -189,17 +210,19 @@ function showInbox(){
 }
 async function loadInbox(){
   if(!ME) return;
-  let r=await fetch(SUPABASE_URL+"/rest/v1/messages?to_username=eq."+ME.username+"&order=created_at.desc",{headers:H});
-  let j=await r.json();
-  if(!j.length){ document.getElementById('msgs').innerHTML='<p style="text-align:center;margin-top:16px;font-size:18px">No messages yet 😴<br>Share a category link to get some!</p>'; return; }
-  document.getElementById('msgs').innerHTML='<h3 style="margin-top:20px;text-align:center">💬 Your messages ('+j.length+')</h3>'+j.map((m)=>{
-    let safe=(m.text||m.message||'').replace(/'/g,"\\'").replace(/\n/g,' ').replace(/"/g,'');
-    let displayText=m.text||m.message||'';
-    let catInfo=CATS[m.category]||CATS.anonymous;
-    let catName=catInfo.name;
-    let safeCat=catName.replace(/'/g,"\\'");
-    return '<div class="msg"><div class="msglabel">'+catName+' • DALICCO Q&A</div><div class="msgtext">'+displayText+'</div><div class="msgdate">'+new Date(m.created_at).toLocaleString()+'</div><button class="green smallbtn" style="margin-top:14px" onclick="sharePic(\''+safe+'\',\''+safeCat+'\')">📲 SHARE PIC TO WHATSAPP</button><button class="purple smallbtn" onclick="replyCaption(\''+safe+'\')">💬 COPY REPLY CAPTION</button></div>';
-  }).join('');
+  try{
+    let r=await fetch(SUPABASE_URL+"/rest/v1/messages?to_username=eq."+ME.username+"&order=created_at.desc",{headers:H});
+    let j=await r.json();
+    if(!j.length){ document.getElementById('msgs').innerHTML='<p style="text-align:center;margin-top:16px;font-size:18px">No messages yet 😴<br>Share a category link to get some!</p>'; return; }
+    document.getElementById('msgs').innerHTML='<h3 style="margin-top:20px;text-align:center">💬 Your messages ('+j.length+')</h3>'+j.map((m)=>{
+      let safe=(m.text||m.message||'').replace(/'/g,"\\'").replace(/\n/g,' ').replace(/"/g,'');
+      let displayText=m.text||m.message||'';
+      let catInfo=CATS[m.category]||CATS.anonymous;
+      let catName=catInfo.name;
+      let safeCat=catName.replace(/'/g,"\\'");
+      return '<div class="msg"><div class="msglabel">'+catName+' • DALICCO Q&A</div><div class="msgtext">'+displayText+'</div><div class="msgdate">'+new Date(m.created_at).toLocaleString()+'</div><button class="green smallbtn" style="margin-top:14px" onclick="sharePic(\''+safe+'\',\''+safeCat+'\')">📲 SHARE PIC TO WHATSAPP</button><button class="purple smallbtn" onclick="replyCaption(\''+safe+'\')">💬 COPY REPLY CAPTION</button></div>';
+    }).join('');
+  }catch(e){ document.getElementById('msgs').innerHTML='<p style="text-align:center">Inbox failed to load: '+e.message+'</p>'; }
 }
 async function sharePic(text, category){
   category=category||'DALICCO Q&A';
@@ -242,11 +265,13 @@ async function sendMsg(){
   let t=document.getElementById('m').value.trim();
   if(!t) return alert('Type a message first');
   let C=CATS[cat]||CATS.anonymous;
-  let r=await fetch(SUPABASE_URL+"/rest/v1/messages",{method:"POST",headers:H,body:JSON.stringify({to_username:target,text:t,category:cat})});
-  if(!r.ok){ r=await fetch(SUPABASE_URL+"/rest/v1/messages",{method:"POST",headers:H,body:JSON.stringify({to_username:target,message:t,category:cat})}); }
-  if(!r.ok){ r=await fetch(SUPABASE_URL+"/rest/v1/messages",{method:"POST",headers:H,body:JSON.stringify({to_username:target,text:t})}); }
-  if(r.ok){ document.getElementById('main').innerHTML='<div class="card"><h2 style="text-align:center">✅ Sent! 💙</h2><p style="text-align:center">Your '+C.name+' was sent to @'+target+'</p><button onclick="window.location.href=location.origin+location.pathname">🔗 GET YOUR OWN LINK — SIGN UP FREE</button><div class="channel"><h3>𝐈𝐧𝐤 & 𝐓𝐡𝐨𝐮𝐠𝐡𝐭𝐬 💜</h3><a href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW CHANNEL 💜</a></div></div>'; }
-  else alert('Failed to send, try again');
+  try{
+    let r=await fetch(SUPABASE_URL+"/rest/v1/messages",{method:"POST",headers:H,body:JSON.stringify({to_username:target,text:t,category:cat})});
+    if(!r.ok){ r=await fetch(SUPABASE_URL+"/rest/v1/messages",{method:"POST",headers:H,body:JSON.stringify({to_username:target,message:t,category:cat})}); }
+    if(!r.ok){ r=await fetch(SUPABASE_URL+"/rest/v1/messages",{method:"POST",headers:H,body:JSON.stringify({to_username:target,text:t})}); }
+    if(r.ok){ document.getElementById('main').innerHTML='<div class="card"><h2 style="text-align:center">✅ Sent! 💙</h2><p style="text-align:center">Your '+C.name+' was sent to @'+target+'</p><button onclick="window.location.href=location.origin+location.pathname">🔗 GET YOUR OWN LINK — SIGN UP FREE</button><div class="channel"><h3>𝐈𝐧𝐤 & 𝐓𝐡𝐨𝐮𝐠𝐡𝐭𝐬 💜</h3><a href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW CHANNEL 💜</a></div></div>'; }
+    else alert('Failed to send, try again: '+await r.text());
+  }catch(e){ alert('Failed to send: '+e.message); }
 }
 
 async function renderSendPage(){
@@ -266,4 +291,4 @@ if(target){ renderSendPage(); } else { showMain(); }
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('./sw.js'); }
 </script>
 </body>
-</html> 
+</html>
