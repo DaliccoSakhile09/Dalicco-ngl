@@ -1,161 +1,178 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dalicco Q&A</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#2563eb">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Dalicco Q&A">
-<link rel="apple-touch-icon" href="icon.jpg">
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui;background:#020617;color:#fff;min-height:100vh;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;background:radial-gradient(600px 300px at 20% 0%,#2563eb55,transparent),radial-gradient(600px 300px at 90% 20%,#06b6d455,transparent),radial-gradient(500px 400px at 50% 100%,#7c3aed44,transparent);pointer-events:none}
-.wrap{max-width:480px;margin:0 auto;padding:22px 16px;position:relative}
-.logo{font-size:38px;font-weight:900;text-align:center;letter-spacing:-1px;text-shadow:0 0 20px #3b82f6,0 0 40px #06b6d4}
-.logo span{background:linear-gradient(90deg,#3b82f6,#06b6d4,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero{text-align:center;padding:6px 10px 4px}
-.hero img{width:110px;height:110px;border-radius:28px;box-shadow:0 0 30px #2563eb;border:2px solid #2563eb;object-fit:cover}
-.badge{text-align:center;background:linear-gradient(90deg,#2563eb,#06b6d4);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:800;display:block;width:fit-content;margin:10px auto;box-shadow:0 0 20px #2563eb}
-.card{background:rgba(15,23,42,.9);border:1px solid #1e40af;border-radius:22px;padding:20px;margin-top:16px;box-shadow:0 0 30px #1e40af55}
-.channel{background:linear-gradient(90deg,#7c3aed,#a855f7,#ec4899);border-radius:22px;padding:18px;margin-top:16px;text-align:center;box-shadow:0 0 30px #a855f788}
-.channel h3{margin:0;font-size:20px}
-.channel p{margin:6px 0 12px;color:#e9d5ff;font-size:14px}
-.channel a{display:block;background:#fff;color:#7c3aed;padding:14px;border-radius:14px;font-weight:900;text-decoration:none;font-size:16px}
-h3{margin:0 0 8px}
-input,textarea{width:100%;padding:14px;border-radius:14px;border:2px solid #1e40af;background:#020617;color:#fff;margin:8px 0;font-size:16px;outline:none}
-input:focus,textarea:focus{border-color:#06b6d4;box-shadow:0 0 15px #06b6d4}
-button{width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(90deg,#2563eb,#06b6d4);color:#fff;font-weight:900;font-size:16px;cursor:pointer;margin-top:8px;box-shadow:0 0 20px #2563eb88}
-button:active{transform:scale(.97)}
-button.sec{background:#0f172a;border:1px solid #334155;box-shadow:none}
-button.green{background:linear-gradient(90deg,#16a34a,#22c55e);box-shadow:0 0 20px #22c55e88}
-button.purple{background:linear-gradient(90deg,#7c3aed,#a855f7);box-shadow:0 0 20px #a855f788}
-button.smallbtn{padding:10px;font-size:13px;margin-top:6px}
-.msg{background:#020617;border:1px solid #1e40af;padding:16px;border-radius:16px;margin:12px 0}
-.msgtext{font-size:18px;font-weight:700;line-height:1.4}
-.small{font-size:13px;color:#93c5fd;text-align:center;margin-top:10px}
-.linkbox{background:#020617;border:2px dashed #06b6d4;padding:14px;border-radius:14px;word-break:break-all;text-align:center;font-weight:800;margin:12px 0;color:#7dd3fc;box-shadow:0 0 15px #06b6d455}
-.hyper{font-size:22px;text-align:center;margin:8px 0}
-.wait{font-size:28px;text-align:center;margin:10px 0}
-.followbtn{display:block;background:#0f172a;border:1px solid #334155;color:#fff;padding:13px;border-radius:14px;text-decoration:none;font-weight:800;margin:8px 0;text-align:center}
+body{margin:0;font-family:system-ui;background:#020617;color:#fff;min-height:100vh;padding:16px}
+.card{background:#0f172a;border:1px solid #1e40af;padding:20px;border-radius:20px;max-width:480px;margin:0 auto}
+h1{text-align:center;font-size:34px;margin:8px 0}
+h1 span{color:#3b82f6}
+h2{text-align:center;margin:6px 0}
+.hyper{text-align:center;font-size:28px;margin:8px 0}
+input,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #334155;background:#020617;color:#fff;font-size:16px;margin:8px 0}
+button{width:100%;padding:15px;border:none;border-radius:14px;background:#2563eb;color:#fff;font-size:17px;font-weight:800;cursor:pointer;margin:6px 0}
+button.purple{background:#7c3aed}
+button.green{background:#16a34a}
+button.smallbtn{padding:11px;font-size:14px}
+.small{text-align:center;color:#94a3b8;font-size:13px;margin:8px 0}
+.linkbox{background:#020617;border:1px dashed #3b82f6;padding:12px;border-radius:12px;word-break:break-all;text-align:center;font-size:14px}
+.channel{text-align:center;background:#1e1b4b;border:1px solid #7c3aed;padding:14px;border-radius:16px;margin-top:14px}
+.channel a{display:inline-block;background:#7c3aed;color:#fff;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:800;margin-top:8px}
+.tabs{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.tabs button{width:auto;padding:10px 18px;font-size:14px}
+/* NGL STYLE MESSAGE CARD */
+.msg{background:#fff;color:#111;padding:26px 20px;border-radius:24px;margin:16px 0;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.msgtext{font-size:24px;font-weight:800;line-height:1.4;color:#111;word-break:break-word}
+.msglabel{font-size:11px;letter-spacing:2px;font-weight:900;color:#7c3aed;margin-bottom:12px}
+.msgdate{font-size:12px;color:#888;margin-top:12px}
+.hidden{display:none}
 </style>
 </head>
 <body>
-<div class="wrap">
-<div id="main">
-<div class="hero">
-<img src="icon.jpg" alt="Dalicco Q&A">
-<div class="logo">DALICCO <span>Q&A</span></div>
-<span class="badge">Creator • Builder • South Africa </span>
-<div class="hyper">💙⚡🔵 SEND ANONYMOUS ⚡🔵💙</div>
-<p style="color:#93c5fd;font-size:14px">Send anonymous messages. No name. No judgement.</p>
-</div>
-<div class="card" style="text-align:center">
-<h3>Welcome to Dalicco Q&A 💙</h3>
-<p class="small" style="margin-bottom:12px">Choose one to continue</p>
-<button onclick="showSignup()">🚀 SIGN UP — I'm New</button>
-<button class="sec" onclick="showLogin()">🔐 LOG IN — I Already Have Account</button>
-</div>
-<div id="installBox" class="card" style="text-align:center; border:2px solid #06b6d4; background:linear-gradient(135deg,#0f172a,#1e40af);">
-  <h3 style="margin:0;">📱 Get The Dalicco Q&A App</h3>
-  <p style="color:#93c5fd; font-size:14px; margin:8px 0 12px;">Install it on your home screen - faster, no browser</p>
-  <button onclick="installApp()">📲 INSTALL APP 📲</button>
-  <p id="installHint" class="small" style="display:none;">If no popup, tap Chrome ⋮ → Add to Home screen</p>
-</div>
-<div class="card">
-<h3 style="text-align:center">👣 Follow Dalicco Everywhere</h3>
-<a class="followbtn" href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 WhatsApp - Ink & Thoughts</a>
-<a class="followbtn" href="https://daliccosakhile09.github.io/Da-licco-Hub/" target="_blank">🌐 Dalicco Hub - All My Work</a>
-<a class="followbtn" href="https://daliccosakhile09.github.io/Dalicco-ngl/" target="_blank">💙 Dalicco Q&A App</a>
-</div>
-<div class="channel">
-<h3>𝐈𝐧𝐤 & 𝐓𝐡𝐨𝐮𝐠𝐡𝐭𝐬 💜</h3>
-<p>Follow my WhatsApp Channel for daily thoughts, quotes & vibes</p>
-<a href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW CHANNEL 💜</a>
-</div>
-</div>
-<div id="signupPage" style="display:none">
-<div class="hero"><img src="icon.jpg"><div class="logo">DALICCO <span>Q&A</span></div></div>
-<div class="card">
-<h3>🚀 Create Your Account</h3>
-<p class="small">New here? Make your own anonymous link</p>
-<input id="u" placeholder="username NO spaces e.g daliccosakhile">
-<input id="dn" placeholder="display name">
-<input id="pw" type="password" placeholder="choose password to see inbox">
-<button onclick="signup()">⚡ CREATE MY LINK ⚡</button>
-<button class="sec" onclick="showMain()">← Back to Main Page</button>
-<p class="small">Already have account? <a href="#" onclick="showLogin();return false" style="color:#7dd3fc;font-weight:800">Log in here</a></p>
-</div>
-</div>
-<div id="loginPage" style="display:none">
-<div class="hero"><img src="icon.jpg"><div class="logo">DALICCO <span>Q&A</span></div></div>
-<div class="card">
-<h3>🔐 Log In To Your Inbox</h3>
-<p class="small">Welcome back! Enter your details</p>
-<input id="lu" placeholder="username">
-<input id="lpw" type="password" placeholder="password">
-<button onclick="login()">Open My Inbox →</button>
-<button class="sec" onclick="showMain()">← Back to Main Page</button>
-<p class="small">New here? <a href="#" onclick="showSignup();return false" style="color:#7dd3fc;font-weight:800">Sign up here</a></p>
-</div>
-</div>
-<div id="inbox" class="card" style="display:none">
-<div class="wait">⏳ WAITING FOR MESSAGES...</div>
-<h3 id="inboxTitle" style="text-align:center">Inbox</h3>
-<p style="text-align:center">Your link - share this everywhere:</p>
-<div id="myLinkBox" class="linkbox"></div>
-<button onclick="copyLink()">📋 Copy my link</button>
-<button class="green" onclick="shareWA()">Share Link on WhatsApp</button>
-<button class="purple" onclick="copyLink()">📋 Copy Link for Status</button>
-<div class="channel" style="margin-top:16px">
-<h3>𝐈𝐧𝐤 & 𝐓𝐡𝐨𝐮𝐠𝐡𝐭𝐬 💜</h3>
-<p>Share my channel too!</p>
-<a href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW CHANNEL 💜</a>
-</div>
-<div id="msgs" style="margin-top:16px"></div>
-<button class="sec" onclick="loadInbox()">🔄 Refresh inbox - Check new messages</button>
-<button class="sec" onclick="logout()">← Log out</button>
-</div>
-<p class="small">Dalicco Q&A • 100% Anonymous • Made in SA 🇿🇦</p>
-</div>
+<div id="main"></div>
 <script>
-const SUPABASE_URL="https://hcrfeckawlyfwkgkzoap.supabase.co";
-const SUPABASE_KEY="sb_publishable_B3rmED94lK_mn8oToE3-MA_TkMRW-ME";
+const SUPABASE_URL="YOUR_SUPABASE_URL_HERE";
+const SUPABASE_KEY="YOUR_SUPABASE_ANON_KEY_HERE";
 const H={"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=representation"};
-let ME=null;
-let deferredPrompt = null;
-window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
-async function installApp(){ if(deferredPrompt){ deferredPrompt.prompt(); let choice = await deferredPrompt.userChoice; if(choice.outcome === 'accepted'){ alert('Installed! Check your home screen 💙📱'); } deferredPrompt = null; } else { document.getElementById('installHint').style.display = 'block'; alert('Tap Chrome ⋮ (3 dots) → Add to Home screen'); } }
-function checkIfInApp(){ let isInApp = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; if(isInApp){ let b=document.getElementById('installBox'); if(b) b.style.display='none'; } }
-checkIfInApp();
-window.addEventListener('appinstalled', () => { let b=document.getElementById('installBox'); if(b) b.style.display='none'; });
-let lastHidden = Date.now();
-document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'hidden'){ lastHidden = Date.now(); } if(document.visibilityState === 'visible' && Date.now() - lastHidden > 5000){ location.reload(); } });
-window.addEventListener('pageshow', (e) => { if(e.persisted) location.reload(); });
-if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
-function showMain(){ document.getElementById('main').style.display='block'; document.getElementById('signupPage').style.display='none'; document.getElementById('loginPage').style.display='none'; document.getElementById('inbox').style.display='none'; window.scrollTo(0,0); }
-function showSignup(){ document.getElementById('main').style.display='none'; document.getElementById('signupPage').style.display='block'; document.getElementById('loginPage').style.display='none'; document.getElementById('inbox').style.display='none'; window.scrollTo(0,0); }
-function showLogin(){ document.getElementById('main').style.display='none'; document.getElementById('signupPage').style.display='none'; document.getElementById('loginPage').style.display='block'; document.getElementById('inbox').style.display='none'; window.scrollTo(0,0); }
-function clean(u){ return u.trim().toLowerCase().replace(/\s+/g,'_').replace(/[^a-z0-9_]/g,''); }
-function makeLink(u){ return location.origin+location.pathname+"?u="+encodeURIComponent(u); }
-function saveSession(u,pw){ localStorage.setItem('dalicco_user', JSON.stringify({username:u,password:pw,loginAt:Date.now()})); }
-function goInbox(u){ document.getElementById('main').style.display='none'; document.getElementById('signupPage').style.display='none'; document.getElementById('loginPage').style.display='none'; document.getElementById('inbox').style.display='block'; document.getElementById('inboxTitle').innerText='Inbox @'+u; document.getElementById('myLinkBox').innerText=makeLink(u); loadInbox(); window.scrollTo(0,0); }
-function logout(){ ME=null; localStorage.removeItem('dalicco_user'); showMain(); }
-async function signup(){ let username=clean(document.getElementById('u').value); let dn=document.getElementById('dn').value.trim()||username; let pw=document.getElementById('pw').value; if(!username||!pw) return alert('Fill username + password'); let r=await fetch(SUPABASE_URL+"/rest/v1/users",{method:"POST",headers:H,body:JSON.stringify({username,display_name:dn,password:pw})}); if(!r.ok) return alert('Username taken! Try another, or Login below.'); ME={username,password:pw}; saveSession(username,pw); goInbox(username); }
-async function login(){ let u=clean(document.getElementById('lu').value); let pw=document.getElementById('lpw').value; let r=await fetch(SUPABASE_URL+"/rest/v1/users?username=eq."+u+"&password=eq."+pw,{headers:H}); let j=await r.json(); if(!j.length) return alert('Wrong username/password'); ME={username:u,password:pw}; saveSession(u,pw); goInbox(u); }
-async function loadInbox(){ if(!ME) return; let r=await fetch(SUPABASE_URL+"/rest/v1/messages?to_username=eq."+ME.username+"&order=created_at.desc",{headers:H}); let j=await r.json(); if(!j.length){ document.getElementById('msgs').innerHTML='<p style="text-align:center;margin-top:16px;font-size:18px">No messages yet 😴<br>Share your link to get some!</p>'; return; } document.getElementById('msgs').innerHTML='<h3 style="margin-top:20px">💬 Your messages ('+j.length+')</h3>'+j.map((m,i)=>{ let safe=m.text.replace(/'/g,"\\'").replace(/\n/g,' '); return '<div class="msg"><div class="msgtext">“'+m.text+'”</div><div class="small">'+new Date(m.created_at).toLocaleString()+'</div><button class="green smallbtn" onclick="shareMsg(\''+safe+'\')">↗ Share this to WhatsApp Status</button><button class="purple smallbtn" onclick="copyMsg(\''+safe+'\')">📋 Copy for Status</button></div>'; }).join(''); }
-function copyLink(){ let l=makeLink(ME.username); navigator.clipboard.writeText(l); alert('Copied! ✅\n\n'+l); }
-function shareWA(){ let l=makeLink(ME.username); window.open('https://wa.me/?text='+encodeURIComponent('Send me anonymous messages 💙⚡ 👉 '+l+'\n\nFollow Ink & Thoughts 💜 https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D')); }
-function shareMsg(text){ let l=makeLink(ME.username); let msg='Someone sent me this on Dalicco Q&A 💙⚡\n\n“'+text+'”\n\nSend me yours anonymously 👉 '+l+'\n\nFollow Ink & Thoughts 💜 https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D'; window.open('https://wa.me/?text='+encodeURIComponent(msg)); }
-function copyMsg(text){ let l=makeLink(ME.username); let msg='Someone sent me this 💙\n\n“'+text+'”\n\nSend me yours anonymously 👉 '+l; navigator.clipboard.writeText(msg); alert('Copied! Paste it on your Status 💙\n\n'+msg); }
-let saved=localStorage.getItem('dalicco_user');
-if(saved){ try{ let s=JSON.parse(saved); let hoursSince = (Date.now() - (s.loginAt||0)) / 3600000; if(hoursSince < 12){ ME={username:s.username,password:s.password}; goInbox(s.username); } else { localStorage.removeItem('dalicco_user'); showMain(); } }catch(e){ showMain(); } } else { showMain(); }
-let params=new URLSearchParams(location.search); let target=params.get('u');
-if(target){ document.getElementById('main').innerHTML='<div class="card"><h2 style="text-align:center">💙 Send anonymous to @'+target+'</h2><div class="hyper">⚡🔵⚡</div><textarea id="m" rows="4" placeholder="Type your anonymous message..."></textarea><button onclick="sendMsg()">⚡ SEND ANONYMOUSLY ⚡</button><div class="channel"><h3>𝐈𝐧𝐤 & 𝐓𝐡𝐨𝐮𝐠𝐡𝐭𝐬 💜</h3><p>Follow before you go 👀</p><a href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW CHANNEL 💜</a></div><p class="small">Dalicco Q&A • 100% Anonymous</p></div>'; }
-async function sendMsg(){ let text=document.getElementById('m').value.trim(); if(!text) return alert('Type a message'); let r=await fetch(SUPABASE_URL+"/rest/v1/messages",{method:"POST",headers:H,body:JSON.stringify({to_username:target,text})}); if(r.ok) alert('Sent! 🔥💙'); else alert('Failed'); document.getElementById('m').value=''; }
+let ME=JSON.parse(localStorage.getItem('dalicco_user')||'null');
+let params=new URLSearchParams(location.search);
+let target=params.get('u');
+
+function makeLink(u){ return location.origin+location.pathname+'?u='+u; }
+
+function showMain(){
+  if(ME){ showInbox(); return; }
+  document.getElementById('main').innerHTML=`
+  <div class="card">
+    <h1>DALICCO <span>Q&A</span></h1>
+    <div class="hyper">⚡🔵⚡</div>
+    <p style="text-align:center">Send & receive anonymous messages.<br>Make your link, share to Status, reply as a pic.</p>
+    <button onclick="showSignup()">SIGN UP - GET YOUR LINK</button>
+    <button class="purple" onclick="showLogin()">LOG IN</button>
+    <div class="channel"><h3>𝐈𝐧𝐤 & 𝐓𝐡𝐨𝐮𝐠𝐡𝐭𝐬 💜</h3><p>Follow before you go 👀</p><a href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW CHANNEL 💜</a></div>
+    <p class="small">Dalicco Q&A • 100% Anonymous • Made in SA 🇿🇦</p>
+  </div>`;
+}
+
+function showSignup(){
+  document.getElementById('main').innerHTML=`
+  <div class="card">
+    <h2>💙 Create your Dalicco Q&A</h2>
+    <input id="su_u" placeholder="Choose username e.g da_licco">
+    <input id="su_p" type="password" placeholder="Create password">
+    <button onclick="doSignup()">CREATE MY LINK ⚡</button>
+    <button class="purple" onclick="showMain()">BACK TO MENU</button>
+  </div>`;
+}
+
+function showLogin(){
+  document.getElementById('main').innerHTML=`
+  <div class="card">
+    <h2>🔐 Log In</h2>
+    <input id="li_u" placeholder="Username">
+    <input id="li_p" type="password" placeholder="Password">
+    <button onclick="doLogin()">LOG IN ⚡</button>
+    <button class="purple" onclick="showMain()">BACK TO MENU</button>
+  </div>`;
+}
+
+async function doSignup(){
+  let u=document.getElementById('su_u').value.trim().toLowerCase();
+  let p=document.getElementById('su_p').value;
+  if(!u||!p) return alert('Fill username + password');
+  if(u.includes(' ')) return alert('No spaces in username');
+  let r=await fetch(SUPABASE_URL+"/rest/v1/users",{method:"POST",headers:H,body:JSON.stringify({username:u,password:p})});
+  if(!r.ok) return alert('That username is taken, try another');
+  ME={username:u,password:p}; localStorage.setItem('dalicco_user',JSON.stringify(ME));
+  showInbox();
+}
+
+async function doLogin(){
+  let u=document.getElementById('li_u').value.trim().toLowerCase();
+  let p=document.getElementById('li_p').value;
+  let r=await fetch(SUPABASE_URL+"/rest/v1/users?username=eq."+u+"&password=eq."+encodeURIComponent(p),{headers:H});
+  let j=await r.json();
+  if(!j.length) return alert('Wrong username or password');
+  ME=j[0]; localStorage.setItem('dalicco_user',JSON.stringify(ME));
+  showInbox();
+}
+
+function logout(){ localStorage.removeItem('dalicco_user'); ME=null; showMain(); }
+
+function showInbox(){
+  let l=makeLink(ME.username);
+  document.getElementById('main').innerHTML=`
+  <div class="card">
+    <h1>DALICCO <span>Q&A</span></h1>
+    <p style="text-align:center">Welcome @${ME.username} 💙</p>
+    <div class="linkbox">${l}</div>
+    <button onclick="copyLink()">📋 COPY MY LINK</button>
+    <button class="green" onclick="shareLink()">📲 SHARE LINK TO WHATSAPP</button>
+    <button class="purple" onclick="loadInbox()">🔄 REFRESH INBOX</button>
+    <button onclick="logout()" style="background:#334155">LOG OUT</button>
+    <div id="msgs"></div>
+    <div class="channel"><h3>𝐈𝐧𝐤 & 𝐓𝐡𝐨𝐮𝐠𝐡𝐭𝐬 💜</h3><a href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW CHANNEL 💜</a></div>
+  </div>`;
+  loadInbox();
+}
+
+function copyLink(){ navigator.clipboard.writeText(makeLink(ME.username)); alert('Link copied! Paste it on your Status'); }
+function shareLink(){ let msg='Send me anonymous messages on Dalicco Q&A\n\n'+makeLink(ME.username)+'\n\nNo name. No number. Just honest messages.\n\nFollow Ink & Thoughts:\nhttps://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D'; window.open('https://wa.me/?text='+encodeURIComponent(msg)); }
+
+async function loadInbox(){
+  if(!ME) return;
+  let r=await fetch(SUPABASE_URL+"/rest/v1/messages?to_username=eq."+ME.username+"&order=created_at.desc",{headers:H});
+  let j=await r.json();
+  if(!j.length){ document.getElementById('msgs').innerHTML='<p style="text-align:center;margin-top:16px;font-size:18px">No messages yet 😴<br>Share your link to get some!</p>'; return; }
+  document.getElementById('msgs').innerHTML='<h3 style="margin-top:20px;text-align:center">💬 Your messages ('+j.length+')</h3>'+j.map((m)=>{
+    let safe=m.text.replace(/'/g,"\\'").replace(/\n/g,' ').replace(/"/g,'');
+    return '<div class="msg"><div class="msglabel">ANONYMOUS • DALICCO Q&A</div><div class="msgtext">'+m.text+'</div><div class="msgdate">'+new Date(m.created_at).toLocaleString()+'</div><button class="green smallbtn" style="margin-top:14px" onclick="downloadPic(\''+safe+'\')">🖼️ DOWNLOAD PIC FOR STATUS</button><button class="purple smallbtn" onclick="replyCaption(\''+safe+'\')">💬 COPY REPLY CAPTION</button></div>';
+  }).join('');
+}
+
+// 1. MAKE THE PIC - ONE BAR, NO LINKS INSIDE
+function downloadPic(text){
+  let canvas=document.createElement('canvas'); canvas.width=1080; canvas.height=1350;
+  let ctx=canvas.getContext('2d');
+  let grad=ctx.createLinearGradient(0,0,1080,0); grad.addColorStop(0,'#2563eb'); grad.addColorStop(0.5,'#06b6d4'); grad.addColorStop(1,'#a855f7');
+  ctx.fillStyle=grad; ctx.fillRect(0,0,1080,300);
+  ctx.fillStyle='#fff'; ctx.font='900 72px system-ui'; ctx.textAlign='center'; ctx.fillText('DALICCO Q&A',540,130);
+  ctx.font='700 32px system-ui'; ctx.fillText('ANONYMOUS',540,210);
+  ctx.fillStyle='#fff'; ctx.fillRect(0,300,1080,1050);
+  ctx.fillStyle='#111'; ctx.font='800 52px system-ui'; ctx.textAlign='center';
+  let words=text.split(' '); let lines=[]; let line='';
+  words.forEach(w=>{ if(ctx.measureText(line+' '+w).width>880){ lines.push(line); line=w; } else line=line+' '+w; }); lines.push(line);
+  let y=500; lines.slice(0,8).forEach(l=>{ ctx.fillText(l,540,y); y+=75; });
+  let a=document.createElement('a'); a.download='dalicco-qa-status.png'; a.href=canvas.toDataURL('image/png'); a.click();
+  alert('Pic downloaded! ✅\n\n1. Go to WhatsApp Status\n2. Post this PIC\n3. Then tap COPY REPLY CAPTION for your reply');
+}
+
+// 2. REPLY AS CAPTION - NO LINKS
+function replyCaption(text){
+  let reply=prompt('What do you want to reply to this message?\n\n"'+text+'"\n\nType your reply:');
+  if(!reply) return;
+  let caption='Reply to anonymous message:\n\n"'+text+'"\n\nMy reply: '+reply;
+  navigator.clipboard.writeText(caption);
+  alert('Reply copied! ✅\n\nNow paste it as the CAPTION under your Status pic.\n\nNo links inside - just like NGL.');
+}
+
+async function sendMsg(){
+  let t=document.getElementById('m').value.trim();
+  if(!t) return alert('Type a message first');
+  let r=await fetch(SUPABASE_URL+"/rest/v1/messages",{method:"POST",headers:H,body:JSON.stringify({to_username:target,text:t})});
+  if(r.ok){ document.getElementById('main').innerHTML='<div class="card"><h2 style="text-align:center">✅ Sent! 💙</h2><p style="text-align:center">Your anonymous message was sent to @'+target+'</p><button onclick="window.location.href=location.origin+location.pathname">🔗 GET YOUR OWN LINK — SIGN UP FREE</button><div class="channel"><h3>𝐈𝐧𝐤 & 𝐓𝐡𝐨𝐮𝐠𝐡𝐭𝐬 💜</h3><a href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW CHANNEL 💜</a></div></div>'; }
+  else alert('Failed to send, try again');
+}
+
+// SEND PAGE - WITH GET YOUR OWN LINK UNDER THE BAR
+if(target){
+  document.getElementById('main').innerHTML='<div class="card"><h2 style="text-align:center">💙 Send anonymous to @'+target+'</h2><div class="hyper">⚡🔵⚡</div><textarea id="m" rows="4" placeholder="Type your anonymous message..."></textarea><button onclick="sendMsg()">⚡ SEND ANONYMOUSLY ⚡</button><button class="purple" onclick="window.location.href=location.origin+location.pathname" style="margin-top:12px">🔗 GET YOUR OWN LINK — SIGN UP FREE</button><p class="small">Tap above to go to Main Menu → SIGN UP → Get your own link like this one</p><div class="channel"><h3>𝐈𝐧𝐤 & 𝐓𝐡𝐨𝐮𝐠𝐡𝐭𝐬 💜</h3><p>Follow before you go 👀</p><a href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW CHANNEL 💜</a></div><p class="small">Dalicco Q&A • 100% Anonymous</p></div>';
+} else {
+  showMain();
+}
 </script>
 </body>
-</html>
+</html> 
