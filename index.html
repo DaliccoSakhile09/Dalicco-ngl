@@ -21,9 +21,6 @@ body:before{content:"";position:fixed;inset:0;background:radial-gradient(600px 3
 .hero img{width:110px;height:110px;border-radius:28px;box-shadow:0 0 30px #2563eb;border:2px solid #2563eb;object-fit:cover}
 .badge{text-align:center;background:linear-gradient(90deg,#2563eb,#06b6d4);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:800;display:block;width:fit-content;margin:10px auto;box-shadow:0 0 20px #2563eb}
 .card{background:rgba(15,23,42,.9);border:1px solid #1e40af;border-radius:22px;padding:20px;margin-top:16px;box-shadow:0 0 30px #1e40af55}
-.info{background:linear-gradient(135deg,#0f172a,#1e3a8a);border:1px solid #2563eb;border-radius:22px;padding:20px;margin-top:16px;text-align:center}
-.info p{color:#bfdbfe;font-size:14px;line-height:1.6;margin:4px 0}
-.info a{color:#7dd3fc;font-weight:800;text-decoration:none}
 .channel{background:linear-gradient(90deg,#7c3aed,#a855f7,#ec4899);border-radius:22px;padding:18px;margin-top:16px;text-align:center;box-shadow:0 0 30px #a855f788}
 .channel h3{margin:0;font-size:20px}
 .channel p{margin:6px 0 12px;color:#e9d5ff;font-size:14px}
@@ -48,54 +45,38 @@ button.smallbtn{padding:10px;font-size:13px;margin-top:6px}
 </head>
 <body>
 <div class="wrap">
-
-<!-- ========== MAIN PAGE ========== -->
 <div id="main">
 <div class="hero">
 <img src="icon.jpg" alt="Dalicco NGL">
 <div class="logo">DALICCO <span>NGL</span></div>
-<span class="badge">⚡ DALICCO NGL • SOUTH AFRICA ⚡</span>
+<span class="badge">Creator • Builder • South Africa </span>
 <div class="hyper">💙⚡🔵 SEND ANONYMOUS ⚡🔵💙</div>
 <p style="color:#93c5fd;font-size:14px">Send anonymous messages. No name. No judgement.</p>
 </div>
-
-<div class="info">
-<h3>👑 About Dalicco</h3>
-<p><b>Dalicco Sakhile</b><br>Creator • Builder • South Africa 🇿🇦</p>
-<p>Tell me what you want — I'll create it even if it never existed before.<br>I'm here to CREATE, not to follow. I'm for YOU!</p>
-<p><a href="https://daliccosakhile09.github.io/Da-licco-Hub/">🌐 See All My Work - Dalicco Hub</a></p>
-</div>
-
-<!-- MAIN CHOICE -->
 <div class="card" style="text-align:center">
 <h3>Welcome to Dalicco NGL 💙</h3>
 <p class="small" style="margin-bottom:12px">Choose one to continue</p>
 <button onclick="showSignup()">🚀 SIGN UP — I'm New</button>
 <button class="sec" onclick="showLogin()">🔐 LOG IN — I Already Have Account</button>
 </div>
-
 <div id="installBox" class="card" style="text-align:center; border:2px solid #06b6d4; background:linear-gradient(135deg,#0f172a,#1e40af);">
   <h3 style="margin:0;">📱 Get The Dalicco NGL App</h3>
   <p style="color:#93c5fd; font-size:14px; margin:8px 0 12px;">Install it on your home screen - faster, no browser</p>
   <button onclick="installApp()">📲 INSTALL APP 📲</button>
   <p id="installHint" class="small" style="display:none;">If no popup, tap Chrome ⋮ → Add to Home screen</p>
 </div>
-
 <div class="card">
 <h3 style="text-align:center">👣 Follow Dalicco Everywhere</h3>
 <a class="followbtn" href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 WhatsApp - Ink & Thoughts</a>
 <a class="followbtn" href="https://daliccosakhile09.github.io/Da-licco-Hub/" target="_blank">🌐 Dalicco Hub - All My Work</a>
 <a class="followbtn" href="https://daliccosakhile09.github.io/Dalicco-ngl/" target="_blank">💙 Dalicco NGL App</a>
 </div>
-
 <div class="channel">
 <h3>𝐈𝐧𝐤 & 𝐓𝐡𝐨𝐮𝐠𝐡𝐭𝐬 💜</h3>
 <p>Follow my WhatsApp Channel for daily thoughts, quotes & vibes</p>
 <a href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW CHANNEL 💜</a>
 </div>
 </div>
-
-<!-- ========== SIGN UP PAGE ========== -->
 <div id="signupPage" style="display:none">
 <div class="hero"><img src="icon.jpg"><div class="logo">DALICCO <span>NGL</span></div></div>
 <div class="card">
@@ -109,8 +90,6 @@ button.smallbtn{padding:10px;font-size:13px;margin-top:6px}
 <p class="small">Already have account? <a href="#" onclick="showLogin();return false" style="color:#7dd3fc;font-weight:800">Log in here</a></p>
 </div>
 </div>
-
-<!-- ========== LOGIN PAGE ========== -->
 <div id="loginPage" style="display:none">
 <div class="hero"><img src="icon.jpg"><div class="logo">DALICCO <span>NGL</span></div></div>
 <div class="card">
@@ -123,8 +102,6 @@ button.smallbtn{padding:10px;font-size:13px;margin-top:6px}
 <p class="small">New here? <a href="#" onclick="showSignup();return false" style="color:#7dd3fc;font-weight:800">Sign up here</a></p>
 </div>
 </div>
-
-<!-- ========== INBOX PAGE ========== -->
 <div id="inbox" class="card" style="display:none">
 <div class="wait">⏳ WAITING FOR MESSAGES...</div>
 <h3 id="inboxTitle" style="text-align:center">Inbox</h3>
@@ -144,7 +121,6 @@ button.smallbtn{padding:10px;font-size:13px;margin-top:6px}
 </div>
 <p class="small">Dalicco NGL • 100% Anonymous • Made in SA 🇿🇦</p>
 </div>
-
 <script>
 const SUPABASE_URL="https://hcrfeckawlyfwkgkzoap.supabase.co";
 const SUPABASE_KEY="sb_publishable_B3rmED94lK_mn8oToE3-MA_TkMRW-ME";
@@ -160,8 +136,6 @@ let lastHidden = Date.now();
 document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'hidden'){ lastHidden = Date.now(); } if(document.visibilityState === 'visible' && Date.now() - lastHidden > 5000){ location.reload(); } });
 window.addEventListener('pageshow', (e) => { if(e.persisted) location.reload(); });
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
-
-// PAGE NAVIGATION
 function showMain(){ document.getElementById('main').style.display='block'; document.getElementById('signupPage').style.display='none'; document.getElementById('loginPage').style.display='none'; document.getElementById('inbox').style.display='none'; window.scrollTo(0,0); }
 function showSignup(){ document.getElementById('main').style.display='none'; document.getElementById('signupPage').style.display='block'; document.getElementById('loginPage').style.display='none'; document.getElementById('inbox').style.display='none'; window.scrollTo(0,0); }
 function showLogin(){ document.getElementById('main').style.display='none'; document.getElementById('signupPage').style.display='none'; document.getElementById('loginPage').style.display='block'; document.getElementById('inbox').style.display='none'; window.scrollTo(0,0); }
@@ -177,8 +151,6 @@ function copyLink(){ let l=makeLink(ME.username); navigator.clipboard.writeText(
 function shareWA(){ let l=makeLink(ME.username); window.open('https://wa.me/?text='+encodeURIComponent('Send me anonymous messages 💙⚡ 👉 '+l+'\n\nFollow Ink & Thoughts 💜 https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D')); }
 function shareMsg(text){ let l=makeLink(ME.username); let msg='Someone sent me this on Dalicco NGL 💙⚡\n\n“'+text+'”\n\nSend me yours anonymously 👉 '+l+'\n\nFollow Ink & Thoughts 💜 https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D'; window.open('https://wa.me/?text='+encodeURIComponent(msg)); }
 function copyMsg(text){ let l=makeLink(ME.username); let msg='Someone sent me this 💙\n\n“'+text+'”\n\nSend me yours anonymously 👉 '+l; navigator.clipboard.writeText(msg); alert('Copied! Paste it on your Status 💙\n\n'+msg); }
-
-// AUTO LOGIN ONLY IF RECENT - AFTER A WHILE SHOW MAIN PAGE
 let saved=localStorage.getItem('dalicco_user');
 if(saved){ try{ let s=JSON.parse(saved); let hoursSince = (Date.now() - (s.loginAt||0)) / 3600000; if(hoursSince < 12){ ME={username:s.username,password:s.password}; goInbox(s.username); } else { localStorage.removeItem('dalicco_user'); showMain(); } }catch(e){ showMain(); } } else { showMain(); }
 let params=new URLSearchParams(location.search); let target=params.get('u');
