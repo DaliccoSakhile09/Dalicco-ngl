@@ -2,7 +2,14 @@
 <html>
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dalicco NGL - Hyper Blue</title>
+<title>Dalicco NGL</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2563eb">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dalicco NGL">
+<link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/1828/1828640.png">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui;background:#020617;color:#fff;min-height:100vh;overflow-x:hidden}
@@ -36,7 +43,7 @@ button.smallbtn{padding:10px;font-size:13px;margin-top:6px}
 <body>
 <div class="wrap">
 <div class="logo">DALICCO <span>NGL</span></div>
-<span class="badge">⚡ HYPER BLUE • SOUTH AFRICA ⚡</span>
+<span class="badge">⚡ DALICCO NGL • SOUTH AFRICA ⚡</span>
 <div id="main">
 <div class="hyper">💙⚡🔵 SEND ANONYMOUS ⚡🔵💙</div>
 <div class="channel">
@@ -77,7 +84,7 @@ button.smallbtn{padding:10px;font-size:13px;margin-top:6px}
 <button class="sec" onclick="loadInbox()">🔄 Refresh inbox - Check new messages</button>
 <button class="sec" onclick="logout()">← Log out / Create new link</button>
 </div>
-<p class="small">Dalicco NGL • Hyper Blue • 100% Anonymous • Made in SA 🇿🇦</p>
+<p class="small">Dalicco NGL • 100% Anonymous • Made in SA 🇿🇦</p>
 </div>
 <script>
 const SUPABASE_URL="https://hcrfeckawlyfwkgkzoap.supabase.co";
@@ -144,7 +151,7 @@ if(saved){ try{ ME=JSON.parse(saved); goInbox(ME.username); }catch(e){} }
 let params=new URLSearchParams(location.search);
 let target=params.get('u');
 if(target){
- document.getElementById('main').innerHTML='<div class="card"><h2 style="text-align:center">💙 Send anonymous to @'+target+'</h2><div class="hyper">⚡🔵⚡</div><textarea id="m" rows="4" placeholder="Type your anonymous message..."></textarea><button onclick="sendMsg()">⚡ SEND ANONYMOUSLY ⚡</button><div class="channel"><h3>𝐈𝐧𝐤 & 𝐓𝐡𝐨𝐮𝐠𝐡𝐭𝐬 💜</h3><p>Follow before you go 👀</p><a href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW CHANNEL 💜</a></div><p class="small">Dalicco NGL • Hyper Blue • 100% Anonymous</p></div>';
+ document.getElementById('main').innerHTML='<div class="card"><h2 style="text-align:center">💙 Send anonymous to @'+target+'</h2><div class="hyper">⚡🔵⚡</div><textarea id="m" rows="4" placeholder="Type your anonymous message..."></textarea><button onclick="sendMsg()">⚡ SEND ANONYMOUSLY ⚡</button><div class="channel"><h3>𝐈𝐧𝐤 & 𝐓𝐡𝐨𝐮𝐠𝐡𝐭𝐬 💜</h3><p>Follow before you go 👀</p><a href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW CHANNEL 💜</a></div><p class="small">Dalicco NGL • 100% Anonymous</p></div>';
 }
 async function sendMsg(){
  let text=document.getElementById('m').value.trim();
