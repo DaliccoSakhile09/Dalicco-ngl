@@ -6,6 +6,7 @@
 <title>Dalicco Q&A</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#2563eb">
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui;background:#020617;color:#fff;min-height:100vh;padding:16px}
@@ -44,6 +45,7 @@ button.smallbtn{padding:11px;font-size:14px}
 <script>
 const SUPABASE_URL="https://hcrfeckawlyfwkgkzoap.supabase.co";
 const SUPABASE_KEY="sb_publishable_B3rmED94lK_mn8oToE3-MA_TkMRW-ME";
+const ONESIGNAL_APP_ID="71d0360a-ab5d-46e6-a208-302131c3d14c";
 const H={"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=representation"};
 let ME=JSON.parse(localStorage.getItem('dalicco_user')||'null');
 let params=new URLSearchParams(location.search);
@@ -57,6 +59,24 @@ const CATS={
   threewords:{name:'DESCRIBE IN THREE WORDS', emoji:'✨', color:'#ec4899', prompt:'Describe me in three words', placeholder:'Word 1, Word 2, Word 3...'},
   change:{name:'WHAT WOULD YOU CHANGE ON ME', emoji:'🪞', color:'#06b6d4', prompt:'Be honest... what would you change on me?', placeholder:'I would change...'}
 };
+window.OneSignalDeferred = window.OneSignalDeferred || [];
+OneSignalDeferred.push(async function(OneSignal){
+  try{ await OneSignal.init({ appId: ONESIGNAL_APP_ID }); }catch(e){ console.log('OneSignal', e); }
+});
+async function enablePush(){
+  try{
+    let OneSignal = window.OneSignal;
+    if(!OneSignal) return alert('Push not loaded yet, wait 5 sec and try again');
+    await OneSignal.Notifications.requestPermission();
+    let id = OneSignal.User.PushSubscription.id;
+    if(!id){ await new Promise(r=>setTimeout(r,2000)); id = OneSignal.User.PushSubscription.id; }
+    if(id && ME){
+      await fetch(SUPABASE_URL+"/rest/v1/users?username=eq."+ME.username,{method:"PATCH",headers:H,body:JSON.stringify({onesignal_id:id})});
+      ME.onesignal_id=id; localStorage.setItem('dalicco_user',JSON.stringify(ME));
+      alert('Notifications ON ✅\nYou will now get pop-ups even when app is closed!');
+    } else if(!id){ alert('Could not get push ID - make sure you allowed notifications'); }
+  }catch(e){ alert('Push failed: '+e.message); }
+}
 function makeLink(u,c){ return location.origin+location.pathname+'?u='+u+(c?'&c='+c:''); }
 function avatarHTML(p, size){
   if(p && p.avatar_url) return '<img class="avatar" style="width:'+(size||90)+'px;height:'+(size||90)+'px" src="'+p.avatar_url+'">';
@@ -149,6 +169,7 @@ function showCategories(){
   let prof = ME;
   let html='<div class="card"><h1>DALICCO <span>Q&A</span></h1>';
   html+='<div class="profilebox">'+avatarHTML(prof)+'<h2 style="margin:4px 0">'+(prof.display_name||'@'+prof.username)+'</h2><p class="small" style="margin:2px 0">@'+prof.username+'</p><p style="font-size:14px;margin:8px 0">'+(prof.bio||'No bio yet — tap EDIT PROFILE to add one 👇')+'</p>'+socialsHTML(prof)+'<button class="purple" onclick="showEditProfile()">✏️ EDIT MY PROFILE</button></div>';
+  html+='<button class="green" onclick="enablePush()">🔔 TURN ON NOTIFICATIONS</button><p class="small">Tap once to get pop-ups even when app is closed</p>';
   html+='<div class="stepbox"><h3 style="text-align:center;margin:0 0 10px">HOW IT WORKS 👇</h3><p><b>STEP 1 - Pick a category</b><br><span class="small">Tap a bar below</span></p><p><b>STEP 2 - Copy its link</b><br><span class="small">Each category has its own link</span></p><p><b>STEP 3 - Share to Status</b><br><span class="small">Post the link on WhatsApp Status</span></p><p><b>STEP 4 - Reply with a Pic</b><br><span class="small">Tap SHARE PIC in inbox → Post pic → Reply as caption</span></p></div>';
   html+='<h2 style="margin-top:16px">PICK YOUR CATEGORY</h2><p class="small">Tap a bar to open it 👇</p><div class="catGrid">';
   Object.keys(CATS).forEach(k=>{
@@ -186,7 +207,6 @@ async function saveProfile(){
   }catch(e){ alert('Save failed: '+e.message); }
 }
 function copyCatLink(k){ navigator.clipboard.writeText(makeLink(ME.username,k)); alert('Link copied for '+CATS[k].name+' ✅\nPaste it on your Status'); }
-// CLASSIC SHARE - CAPTION = LINK ONLY, NOTHING ELSE
 async function shareCatLink(k){
   let c=CATS[k];
   let name = ME.display_name || '@'+ME.username;
@@ -251,7 +271,7 @@ async function shareCatLink(k){
         try{ await navigator.share({files:[file], text:caption, title:'Dalicco Q&A'}); return; }catch(e){ if(e.name==='AbortError') return; }
       }
       let a=document.createElement('a'); a.download='dalicco-qa.png'; a.href=URL.createObjectURL(blob); document.body.appendChild(a); a.click(); a.remove();
-      alert('Pic saved ✅ + Link copied!\n\n1. Go to WhatsApp > Status\n2. Add the dalicco-qa.png\n3. Paste link as your Status text');
+      alert('Pic saved ✅ + Link copied!');
     },'image/png');
   }
   drawAvatar();
@@ -311,7 +331,7 @@ async function sharePic(text, category){
     try{ navigator.clipboard.writeText(caption); }catch(e){}
     if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file], text:caption, title:'Dalicco Q&A'}); return; }catch(e){ if(e.name==='AbortError') return; } }
     let a=document.createElement('a'); a.download='dalicco-qa.png'; a.href=URL.createObjectURL(blob); document.body.appendChild(a); a.click(); a.remove();
-    alert('Pic saved ✅ + Link copied!\n\n1. Go to WhatsApp > Status\n2. Add the dalicco-qa.png from Downloads\n3. Paste link as your Status text');
+    alert('Pic saved ✅ + Link copied!');
   },'image/png');
 }
 function replyCaption(text){
