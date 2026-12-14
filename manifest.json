@@ -1,0 +1,16 @@
+{
+  "name": "Dalicco NGL",
+  "short_name": "Dalicco NGL",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#2563eb",
+  "description": "Send anonymous messages - Dalicco NGL",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/1828/1828640.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
