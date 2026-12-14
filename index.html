@@ -2,13 +2,13 @@
 <html>
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dalicco NGL</title>
+<title>Dalicco Q&A</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#2563eb">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Dalicco NGL">
+<meta name="apple-mobile-web-app-title" content="Dalicco Q&A">
 <link rel="apple-touch-icon" href="icon.jpg">
 <style>
 *{box-sizing:border-box}
@@ -47,20 +47,20 @@ button.smallbtn{padding:10px;font-size:13px;margin-top:6px}
 <div class="wrap">
 <div id="main">
 <div class="hero">
-<img src="icon.jpg" alt="Dalicco NGL">
-<div class="logo">DALICCO <span>NGL</span></div>
+<img src="icon.jpg" alt="Dalicco Q&A">
+<div class="logo">DALICCO <span>Q&A</span></div>
 <span class="badge">Creator • Builder • South Africa </span>
 <div class="hyper">💙⚡🔵 SEND ANONYMOUS ⚡🔵💙</div>
 <p style="color:#93c5fd;font-size:14px">Send anonymous messages. No name. No judgement.</p>
 </div>
 <div class="card" style="text-align:center">
-<h3>Welcome to Dalicco NGL 💙</h3>
+<h3>Welcome to Dalicco Q&A 💙</h3>
 <p class="small" style="margin-bottom:12px">Choose one to continue</p>
 <button onclick="showSignup()">🚀 SIGN UP — I'm New</button>
 <button class="sec" onclick="showLogin()">🔐 LOG IN — I Already Have Account</button>
 </div>
 <div id="installBox" class="card" style="text-align:center; border:2px solid #06b6d4; background:linear-gradient(135deg,#0f172a,#1e40af);">
-  <h3 style="margin:0;">📱 Get The Dalicco NGL App</h3>
+  <h3 style="margin:0;">📱 Get The Dalicco Q&A App</h3>
   <p style="color:#93c5fd; font-size:14px; margin:8px 0 12px;">Install it on your home screen - faster, no browser</p>
   <button onclick="installApp()">📲 INSTALL APP 📲</button>
   <p id="installHint" class="small" style="display:none;">If no popup, tap Chrome ⋮ → Add to Home screen</p>
@@ -69,7 +69,7 @@ button.smallbtn{padding:10px;font-size:13px;margin-top:6px}
 <h3 style="text-align:center">👣 Follow Dalicco Everywhere</h3>
 <a class="followbtn" href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 WhatsApp - Ink & Thoughts</a>
 <a class="followbtn" href="https://daliccosakhile09.github.io/Da-licco-Hub/" target="_blank">🌐 Dalicco Hub - All My Work</a>
-<a class="followbtn" href="https://daliccosakhile09.github.io/Dalicco-ngl/" target="_blank">💙 Dalicco NGL App</a>
+<a class="followbtn" href="https://daliccosakhile09.github.io/Dalicco-ngl/" target="_blank">💙 Dalicco Q&A App</a>
 </div>
 <div class="channel">
 <h3>𝐈𝐧𝐤 & 𝐓𝐡𝐨𝐮𝐠𝐡𝐭𝐬 💜</h3>
@@ -78,7 +78,7 @@ button.smallbtn{padding:10px;font-size:13px;margin-top:6px}
 </div>
 </div>
 <div id="signupPage" style="display:none">
-<div class="hero"><img src="icon.jpg"><div class="logo">DALICCO <span>NGL</span></div></div>
+<div class="hero"><img src="icon.jpg"><div class="logo">DALICCO <span>Q&A</span></div></div>
 <div class="card">
 <h3>🚀 Create Your Account</h3>
 <p class="small">New here? Make your own anonymous link</p>
@@ -91,7 +91,7 @@ button.smallbtn{padding:10px;font-size:13px;margin-top:6px}
 </div>
 </div>
 <div id="loginPage" style="display:none">
-<div class="hero"><img src="icon.jpg"><div class="logo">DALICCO <span>NGL</span></div></div>
+<div class="hero"><img src="icon.jpg"><div class="logo">DALICCO <span>Q&A</span></div></div>
 <div class="card">
 <h3>🔐 Log In To Your Inbox</h3>
 <p class="small">Welcome back! Enter your details</p>
@@ -119,7 +119,7 @@ button.smallbtn{padding:10px;font-size:13px;margin-top:6px}
 <button class="sec" onclick="loadInbox()">🔄 Refresh inbox - Check new messages</button>
 <button class="sec" onclick="logout()">← Log out</button>
 </div>
-<p class="small">Dalicco NGL • 100% Anonymous • Made in SA 🇿🇦</p>
+<p class="small">Dalicco Q&A • 100% Anonymous • Made in SA 🇿🇦</p>
 </div>
 <script>
 const SUPABASE_URL="https://hcrfeckawlyfwkgkzoap.supabase.co";
@@ -149,12 +149,12 @@ async function login(){ let u=clean(document.getElementById('lu').value); let pw
 async function loadInbox(){ if(!ME) return; let r=await fetch(SUPABASE_URL+"/rest/v1/messages?to_username=eq."+ME.username+"&order=created_at.desc",{headers:H}); let j=await r.json(); if(!j.length){ document.getElementById('msgs').innerHTML='<p style="text-align:center;margin-top:16px;font-size:18px">No messages yet 😴<br>Share your link to get some!</p>'; return; } document.getElementById('msgs').innerHTML='<h3 style="margin-top:20px">💬 Your messages ('+j.length+')</h3>'+j.map((m,i)=>{ let safe=m.text.replace(/'/g,"\\'").replace(/\n/g,' '); return '<div class="msg"><div class="msgtext">“'+m.text+'”</div><div class="small">'+new Date(m.created_at).toLocaleString()+'</div><button class="green smallbtn" onclick="shareMsg(\''+safe+'\')">↗ Share this to WhatsApp Status</button><button class="purple smallbtn" onclick="copyMsg(\''+safe+'\')">📋 Copy for Status</button></div>'; }).join(''); }
 function copyLink(){ let l=makeLink(ME.username); navigator.clipboard.writeText(l); alert('Copied! ✅\n\n'+l); }
 function shareWA(){ let l=makeLink(ME.username); window.open('https://wa.me/?text='+encodeURIComponent('Send me anonymous messages 💙⚡ 👉 '+l+'\n\nFollow Ink & Thoughts 💜 https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D')); }
-function shareMsg(text){ let l=makeLink(ME.username); let msg='Someone sent me this on Dalicco NGL 💙⚡\n\n“'+text+'”\n\nSend me yours anonymously 👉 '+l+'\n\nFollow Ink & Thoughts 💜 https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D'; window.open('https://wa.me/?text='+encodeURIComponent(msg)); }
+function shareMsg(text){ let l=makeLink(ME.username); let msg='Someone sent me this on Dalicco Q&A 💙⚡\n\n“'+text+'”\n\nSend me yours anonymously 👉 '+l+'\n\nFollow Ink & Thoughts 💜 https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D'; window.open('https://wa.me/?text='+encodeURIComponent(msg)); }
 function copyMsg(text){ let l=makeLink(ME.username); let msg='Someone sent me this 💙\n\n“'+text+'”\n\nSend me yours anonymously 👉 '+l; navigator.clipboard.writeText(msg); alert('Copied! Paste it on your Status 💙\n\n'+msg); }
 let saved=localStorage.getItem('dalicco_user');
 if(saved){ try{ let s=JSON.parse(saved); let hoursSince = (Date.now() - (s.loginAt||0)) / 3600000; if(hoursSince < 12){ ME={username:s.username,password:s.password}; goInbox(s.username); } else { localStorage.removeItem('dalicco_user'); showMain(); } }catch(e){ showMain(); } } else { showMain(); }
 let params=new URLSearchParams(location.search); let target=params.get('u');
-if(target){ document.getElementById('main').innerHTML='<div class="card"><h2 style="text-align:center">💙 Send anonymous to @'+target+'</h2><div class="hyper">⚡🔵⚡</div><textarea id="m" rows="4" placeholder="Type your anonymous message..."></textarea><button onclick="sendMsg()">⚡ SEND ANONYMOUSLY ⚡</button><div class="channel"><h3>𝐈𝐧𝐤 & 𝐓𝐡𝐨𝐮𝐠𝐡𝐭𝐬 💜</h3><p>Follow before you go 👀</p><a href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW CHANNEL 💜</a></div><p class="small">Dalicco NGL • 100% Anonymous</p></div>'; }
+if(target){ document.getElementById('main').innerHTML='<div class="card"><h2 style="text-align:center">💙 Send anonymous to @'+target+'</h2><div class="hyper">⚡🔵⚡</div><textarea id="m" rows="4" placeholder="Type your anonymous message..."></textarea><button onclick="sendMsg()">⚡ SEND ANONYMOUSLY ⚡</button><div class="channel"><h3>𝐈𝐧𝐤 & 𝐓𝐡𝐨𝐮𝐠𝐡𝐭𝐬 💜</h3><p>Follow before you go 👀</p><a href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW CHANNEL 💜</a></div><p class="small">Dalicco Q&A • 100% Anonymous</p></div>'; }
 async function sendMsg(){ let text=document.getElementById('m').value.trim(); if(!text) return alert('Type a message'); let r=await fetch(SUPABASE_URL+"/rest/v1/messages",{method:"POST",headers:H,body:JSON.stringify({to_username:target,text})}); if(r.ok) alert('Sent! 🔥💙'); else alert('Failed'); document.getElementById('m').value=''; }
 </script>
 </body>
