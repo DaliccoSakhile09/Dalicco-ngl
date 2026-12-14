@@ -31,9 +31,10 @@ button.smallbtn{padding:11px;font-size:14px}
 .profilebox{background:#020617;border:1px solid #334155;padding:16px;border-radius:16px;margin:12px 0;text-align:center}
 .avatar{width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid #7c3aed;background:#1e293b;display:block;margin:0 auto 10px;font-size:44px;line-height:84px;text-align:center}
 .socialbtn{display:inline-block;background:#334155;color:#fff;padding:10px 14px;border-radius:20px;text-decoration:none;font-weight:700;font-size:13px;margin:4px}
-/* BARS - 2x2 GRID LIKE YOUR DRAWING */
-.catGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
-.catwrap{border-radius:16px;overflow:hidden;border:1px solid #334155;background:#020617}
+/* BARS - 2x2 GRID, FIXED: closed bars stay small, open bar goes full width */
+.catGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0;align-items:start}
+.catwrap{border-radius:16px;overflow:hidden;border:1px solid #334155;background:#020617;height:fit-content;align-self:start}
+.catwrap.open{grid-column:span 2}
 .catbar{padding:16px 10px;text-align:center;cursor:pointer;font-weight:800;font-size:14px;line-height:1.3;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 .catDetail{display:none;padding:0 10px 12px;text-align:center}
 .catDetail.open{display:block}
@@ -52,10 +53,10 @@ let cat=params.get('c')||params.get('cat')||'anonymous';
 let TARGET_PROFILE=null;
 let OPEN_CAT=null;
 const CATS={
-  anonymous:{name:'ANONYMOUS MESSAGE', short:'ANONYMOUS', emoji:'💙', color:'#2563eb', prompt:'Send me an anonymous message...', placeholder:'Type your anonymous message...'},
-  rather:{name:'WOULD YOU RATHER', short:'WOULD YOU RATHER', emoji:'🤔', color:'#a855f7', prompt:'Would you rather... ask me!', placeholder:'Would you rather... ?'},
-  threewords:{name:'DESCRIBE IN THREE WORDS', short:'3 WORDS', emoji:'✨', color:'#ec4899', prompt:'Describe me in three words', placeholder:'Word 1, Word 2, Word 3...'},
-  change:{name:'WHAT WOULD YOU CHANGE ON ME', short:'CHANGE ON ME', emoji:'🪞', color:'#06b6d4', prompt:'Be honest... what would you change on me?', placeholder:'I would change...'}
+  anonymous:{name:'ANONYMOUS MESSAGE', emoji:'💙', color:'#2563eb', prompt:'Send me an anonymous message...', placeholder:'Type your anonymous message...'},
+  rather:{name:'WOULD YOU RATHER', emoji:'🤔', color:'#a855f7', prompt:'Would you rather... ask me!', placeholder:'Would you rather... ?'},
+  threewords:{name:'DESCRIBE IN THREE WORDS', emoji:'✨', color:'#ec4899', prompt:'Describe me in three words', placeholder:'Word 1, Word 2, Word 3...'},
+  change:{name:'WHAT WOULD YOU CHANGE ON ME', emoji:'🪞', color:'#06b6d4', prompt:'Be honest... what would you change on me?', placeholder:'I would change...'}
 };
 function makeLink(u,c){ return location.origin+location.pathname+'?u='+u+(c?'&c='+c:''); }
 function avatarHTML(p, size){
@@ -138,9 +139,11 @@ function toggleCat(k){
   OPEN_CAT = (OPEN_CAT === k) ? null : k;
   document.querySelectorAll('.catDetail').forEach(el=>el.classList.remove('open'));
   document.querySelectorAll('.catbar .arrow').forEach(el=>el.innerText='▼');
+  document.querySelectorAll('.catwrap').forEach(el=>el.classList.remove('open'));
   if(OPEN_CAT){
     let d=document.getElementById('detail-'+OPEN_CAT); if(d) d.classList.add('open');
     let a=document.getElementById('arrow-'+OPEN_CAT); if(a) a.innerText='▲';
+    let w=document.getElementById('wrap-'+OPEN_CAT); if(w) w.classList.add('open');
   }
 }
 function showCategories(){
@@ -151,7 +154,7 @@ function showCategories(){
   html+='<h2 style="margin-top:16px">PICK YOUR CATEGORY</h2><p class="small">Tap a bar to open it 👇</p><div class="catGrid">';
   Object.keys(CATS).forEach(k=>{
     let c=CATS[k]; let l=makeLink(ME.username,k);
-    html+='<div class="catwrap" style="border-color:'+c.color+'">'
+    html+='<div class="catwrap" id="wrap-'+k+'" style="border-color:'+c.color+'">'
     +'<div class="catbar" onclick="toggleCat(\''+k+'\')"><span style="font-size:26px">'+c.emoji+'</span><span>'+c.name+'</span><span class="arrow" id="arrow-'+k+'">▼</span></div>'
     +'<div class="catDetail" id="detail-'+k+'"><p class="small" style="margin:6px 0">'+c.prompt+'</p><div class="linkbox" style="font-size:11px">'+l+'</div><button style="background:'+c.color+'" onclick="copyCatLink(\''+k+'\')">📋 COPY LINK</button><button class="green" onclick="shareCatLink(\''+k+'\')">📲 SHARE</button></div>'
     +'</div>';
