@@ -53,28 +53,52 @@ let target=params.get('u');
 let cat=params.get('c')||params.get('cat')||'anonymous';
 let TARGET_PROFILE=null;
 let OPEN_CAT=null;
+let OS_READY=false;
+let OS_INSTANCE=null;
 const CATS={
   anonymous:{name:'ANONYMOUS MESSAGE', emoji:'💙', color:'#2563eb', prompt:'Send me an anonymous message...', placeholder:'Type your anonymous message...'},
   rather:{name:'WOULD YOU RATHER', emoji:'🤔', color:'#a855f7', prompt:'Would you rather... ask me!', placeholder:'Would you rather... ?'},
   threewords:{name:'DESCRIBE IN THREE WORDS', emoji:'✨', color:'#ec4899', prompt:'Describe me in three words', placeholder:'Word 1, Word 2, Word 3...'},
   change:{name:'WHAT WOULD YOU CHANGE ON ME', emoji:'🪞', color:'#06b6d4', prompt:'Be honest... what would you change on me?', placeholder:'I would change...'}
 };
+// ONESIGNAL - FIXED: no clash with sw.js, use Deferred properly
 window.OneSignalDeferred = window.OneSignalDeferred || [];
 OneSignalDeferred.push(async function(OneSignal){
-  try{ await OneSignal.init({ appId: ONESIGNAL_APP_ID }); }catch(e){ console.log('OneSignal', e); }
+  try{
+    await OneSignal.init({
+      appId: ONESIGNAL_APP_ID,
+      serviceWorkerParam: { scope: './' },
+      serviceWorkerPath: 'OneSignalSDKWorker.js'
+    });
+    OS_INSTANCE = OneSignal;
+    OS_READY = true;
+    console.log('OneSignal ready');
+  }catch(e){ console.log('OneSignal init failed', e); }
 });
 async function enablePush(){
+  if(!OS_READY || !OS_INSTANCE){
+    alert('Push still loading... wait 5 seconds, close and reopen Dalicco, then tap again.\n\nIf it keeps shaking, check that OneSignalSDKWorker.js is in same folder as index.html');
+    return;
+  }
   try{
-    let OneSignal = window.OneSignal;
-    if(!OneSignal) return alert('Push not loaded yet, wait 5 sec and try again');
+    let OneSignal = OS_INSTANCE;
     await OneSignal.Notifications.requestPermission();
+    // Wait a bit for subscription to create
+    await new Promise(r=>setTimeout(r,1500));
     let id = OneSignal.User.PushSubscription.id;
-    if(!id){ await new Promise(r=>setTimeout(r,2000)); id = OneSignal.User.PushSubscription.id; }
+    if(!id){
+      await new Promise(r=>setTimeout(r,2000));
+      id = OneSignal.User.PushSubscription.id;
+    }
     if(id && ME){
       await fetch(SUPABASE_URL+"/rest/v1/users?username=eq."+ME.username,{method:"PATCH",headers:H,body:JSON.stringify({onesignal_id:id})});
       ME.onesignal_id=id; localStorage.setItem('dalicco_user',JSON.stringify(ME));
       alert('Notifications ON ✅\nYou will now get pop-ups even when app is closed!');
-    } else if(!id){ alert('Could not get push ID - make sure you allowed notifications'); }
+    } else if(!id){
+      alert('Permission was blocked.\n\nGo to Chrome > ⋮ > Settings > Site settings > Notifications > Allow for this site, then tap again.');
+    } else if(!ME){
+      alert('Log in first, then tap TURN ON NOTIFICATIONS');
+    }
   }catch(e){ alert('Push failed: '+e.message); }
 }
 function makeLink(u,c){ return location.origin+location.pathname+'?u='+u+(c?'&c='+c:''); }
@@ -360,9 +384,6 @@ async function renderSendPage(){
   document.getElementById('main').innerHTML='<div class="card">'+profileHTML+'<div style="text-align:center;font-size:44px">'+C.emoji+'</div><h2 style="text-align:center">'+C.name+'</h2><p style="text-align:center">'+C.prompt+'<br>to @'+target+'</p><div class="hyper">⚡🔵⚡</div><textarea id="m" rows="4" placeholder="'+C.placeholder+'"></textarea><button style="background:'+C.color+'" onclick="sendMsg()">⚡ SEND ⚡</button><button class="purple" onclick="window.location.href=location.origin+location.pathname" style="margin-top:12px">🔗 GET YOUR OWN LINK — SIGN UP FREE</button><p class="small">Tap above to go to Main Menu → SIGN UP → Get your own link like this one</p><div class="channel"><h3>𝐈𝐧𝐤 & 𝐓𝐡𝐨𝐮𝐠𝐡𝐭𝐬 💜</h3><p>Follow before you go 👀</p><a href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW CHANNEL 💜</a></div><p class="small">Dalicco Q&A • 100% Anonymous</p></div>';
 }
 if(target){ renderSendPage(); } else { showMain(); }
-</script>
-<script>
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('./sw.js'); }
 </script>
 </body>
 </html> 
