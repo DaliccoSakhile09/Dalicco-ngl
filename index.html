@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Dalicco NGL">
-<link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/1828/1828640.png">
+<link rel="apple-touch-icon" href="icon.jpg">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui;background:#020617;color:#fff;min-height:100vh;overflow-x:hidden}
@@ -17,8 +17,13 @@ body:before{content:"";position:fixed;inset:0;background:radial-gradient(600px 3
 .wrap{max-width:480px;margin:0 auto;padding:22px 16px;position:relative}
 .logo{font-size:38px;font-weight:900;text-align:center;letter-spacing:-1px;text-shadow:0 0 20px #3b82f6,0 0 40px #06b6d4}
 .logo span{background:linear-gradient(90deg,#3b82f6,#06b6d4,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero{text-align:center;padding:6px 10px 4px}
+.hero img{width:110px;height:110px;border-radius:28px;box-shadow:0 0 30px #2563eb;border:2px solid #2563eb;object-fit:cover}
 .badge{text-align:center;background:linear-gradient(90deg,#2563eb,#06b6d4);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:800;display:block;width:fit-content;margin:10px auto;box-shadow:0 0 20px #2563eb}
 .card{background:rgba(15,23,42,.9);border:1px solid #1e40af;border-radius:22px;padding:20px;margin-top:16px;box-shadow:0 0 30px #1e40af55}
+.info{background:linear-gradient(135deg,#0f172a,#1e3a8a);border:1px solid #2563eb;border-radius:22px;padding:20px;margin-top:16px;text-align:center}
+.info p{color:#bfdbfe;font-size:14px;line-height:1.6;margin:4px 0}
+.info a{color:#7dd3fc;font-weight:800;text-decoration:none}
 .channel{background:linear-gradient(90deg,#7c3aed,#a855f7,#ec4899);border-radius:22px;padding:18px;margin-top:16px;text-align:center;box-shadow:0 0 30px #a855f788}
 .channel h3{margin:0;font-size:20px}
 .channel p{margin:6px 0 12px;color:#e9d5ff;font-size:14px}
@@ -38,21 +43,34 @@ button.smallbtn{padding:10px;font-size:13px;margin-top:6px}
 .linkbox{background:#020617;border:2px dashed #06b6d4;padding:14px;border-radius:14px;word-break:break-all;text-align:center;font-weight:800;margin:12px 0;color:#7dd3fc;box-shadow:0 0 15px #06b6d455}
 .hyper{font-size:22px;text-align:center;margin:8px 0}
 .wait{font-size:28px;text-align:center;margin:10px 0}
+.followbtn{display:block;background:#0f172a;border:1px solid #334155;color:#fff;padding:13px;border-radius:14px;text-decoration:none;font-weight:800;margin:8px 0;text-align:center}
 </style>
 </head>
 <body>
 <div class="wrap">
+<div id="main">
+<!-- PROFESSIONAL HOME -->
+<div class="hero">
+<img src="icon.jpg" alt="Dalicco NGL">
 <div class="logo">DALICCO <span>NGL</span></div>
 <span class="badge">⚡ DALICCO NGL • SOUTH AFRICA ⚡</span>
-<div id="main">
 <div class="hyper">💙⚡🔵 SEND ANONYMOUS ⚡🔵💙</div>
+</div>
+
+<!-- INFO BLOCK -->
+<div class="info">
+<h3>👑 About Dalicco</h3>
+<p><b>Dalicco Sakhile</b><br>Creator • Builder • South Africa 🇿🇦</p>
+<p>Tell me what you want — I'll create it even if it never existed before.<br>I'm here to CREATE, not to follow. I'm for YOU!</p>
+<p><a href="https://daliccosakhile09.github.io/Da-licco-Hub/">🌐 See All My Work - Dalicco Hub</a></p>
+</div>
+
 <div class="channel">
 <h3>𝐈𝐧𝐤 & 𝐓𝐡𝐨𝐮𝐠𝐡𝐭𝐬 💜</h3>
 <p>Follow my WhatsApp Channel for daily thoughts, quotes & vibes</p>
 <a href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW CHANNEL 💜</a>
 </div>
 
-<!-- INSTALL APP UNDER CHANNEL -->
 <div id="installBox" class="card" style="text-align:center; border:2px solid #06b6d4; background:linear-gradient(135deg,#0f172a,#1e40af);">
   <h3 style="margin:0;">📱 Get The Dalicco NGL App</h3>
   <p style="color:#93c5fd; font-size:14px; margin:8px 0 12px;">Install it on your home screen - faster, no browser, looks like a real app</p>
@@ -73,6 +91,15 @@ button.smallbtn{padding:10px;font-size:13px;margin-top:6px}
 <input id="lu" placeholder="username">
 <input id="lpw" type="password" placeholder="password">
 <button class="sec" onclick="login()">Open my inbox</button>
+</div>
+
+<!-- FOLLOW BLOCK -->
+<div class="card">
+<h3 style="text-align:center">👣 Follow Dalicco Everywhere</h3>
+<a class="followbtn" href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 WhatsApp - Ink & Thoughts</a>
+<a class="followbtn" href="https://daliccosakhile09.github.io/Da-licco-Hub/" target="_blank">🌐 Dalicco Hub - All My Work</a>
+<a class="followbtn" href="https://daliccosakhile09.github.io/Dalicco-ngl/" target="_blank">💙 Dalicco NGL App</a>
+<p class="small">TikTok: @daliccosakhile — search Dalicco on TikTok 💙</p>
 </div>
 </div>
 
@@ -101,94 +128,26 @@ const SUPABASE_KEY="sb_publishable_B3rmED94lK_mn8oToE3-MA_TkMRW-ME";
 const H={"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=representation"};
 let ME=null;
 let deferredPrompt = null;
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
-});
-async function installApp(){
-  if(deferredPrompt){
-    deferredPrompt.prompt();
-    let choice = await deferredPrompt.userChoice;
-    if(choice.outcome === 'accepted'){ alert('Installed! Check your home screen 💙📱'); }
-    deferredPrompt = null;
-  } else {
-    document.getElementById('installHint').style.display = 'block';
-    alert('Tap Chrome ⋮ (3 dots) → Add to Home screen\n\nOr Install app if you see it 💙');
-  }
-}
-window.addEventListener('appinstalled', () => {
-  let b=document.getElementById('installBox'); if(b) b.style.display='none';
-});
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
+async function installApp(){ if(deferredPrompt){ deferredPrompt.prompt(); let choice = await deferredPrompt.userChoice; if(choice.outcome === 'accepted'){ alert('Installed! Check your home screen 💙📱'); } deferredPrompt = null; } else { document.getElementById('installHint').style.display = 'block'; alert('Tap Chrome ⋮ (3 dots) → Add to Home screen\n\nOr Install app if you see it 💙'); } }
+window.addEventListener('appinstalled', () => { let b=document.getElementById('installBox'); if(b) b.style.display='none'; });
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
 function clean(u){ return u.trim().toLowerCase().replace(/\s+/g,'_').replace(/[^a-z0-9_]/g,''); }
 function makeLink(u){ return location.origin+location.pathname+"?u="+encodeURIComponent(u); }
-function goInbox(u){
- document.getElementById('main').style.display='none';
- document.getElementById('inbox').style.display='block';
- document.getElementById('inboxTitle').innerText='Inbox @'+u;
- document.getElementById('myLinkBox').innerText=makeLink(u);
- loadInbox();
- window.scrollTo(0,0);
-}
+function goInbox(u){ document.getElementById('main').style.display='none'; document.getElementById('inbox').style.display='block'; document.getElementById('inboxTitle').innerText='Inbox @'+u; document.getElementById('myLinkBox').innerText=makeLink(u); loadInbox(); window.scrollTo(0,0); }
 function logout(){ ME=null; document.getElementById('inbox').style.display='none'; document.getElementById('main').style.display='block'; }
-async function signup(){
- let username=clean(document.getElementById('u').value);
- let dn=document.getElementById('dn').value.trim()||username;
- let pw=document.getElementById('pw').value;
- if(!username||!pw) return alert('Fill username + password');
- let r=await fetch(SUPABASE_URL+"/rest/v1/users",{method:"POST",headers:H,body:JSON.stringify({username,display_name:dn,password:pw})});
- if(!r.ok) return alert('Username taken! Try another, or Login below.');
- ME={username,password:pw};
- localStorage.setItem('dalicco_user',JSON.stringify(ME));
- goInbox(username);
-}
-async function login(){
- let u=clean(document.getElementById('lu').value);
- let pw=document.getElementById('lpw').value;
- let r=await fetch(SUPABASE_URL+"/rest/v1/users?username=eq."+u+"&password=eq."+pw,{headers:H});
- let j=await r.json();
- if(!j.length) return alert('Wrong username/password');
- ME={username:u,password:pw};
- localStorage.setItem('dalicco_user',JSON.stringify(ME));
- goInbox(u);
-}
-async function loadInbox(){
- if(!ME) return;
- let r=await fetch(SUPABASE_URL+"/rest/v1/messages?to_username=eq."+ME.username+"&order=created_at.desc",{headers:H});
- let j=await r.json();
- if(!j.length){ document.getElementById('msgs').innerHTML='<p style="text-align:center;margin-top:16px;font-size:18px">No messages yet 😴<br>Share your link to get some!</p>'; return; }
- document.getElementById('msgs').innerHTML='<h3 style="margin-top:20px">💬 Your messages ('+j.length+')</h3>'+j.map((m,i)=>{
-   let safe=m.text.replace(/'/g,"\\'").replace(/\n/g,' ');
-   return '<div class="msg"><div class="msgtext">“'+m.text+'”</div><div class="small">'+new Date(m.created_at).toLocaleString()+'</div><button class="green smallbtn" onclick="shareMsg(\''+safe+'\')">↗ Share this to WhatsApp Status</button><button class="purple smallbtn" onclick="copyMsg(\''+safe+'\')">📋 Copy for TikTok / Status</button></div>';
- }).join('');
-}
+async function signup(){ let username=clean(document.getElementById('u').value); let dn=document.getElementById('dn').value.trim()||username; let pw=document.getElementById('pw').value; if(!username||!pw) return alert('Fill username + password'); let r=await fetch(SUPABASE_URL+"/rest/v1/users",{method:"POST",headers:H,body:JSON.stringify({username,display_name:dn,password:pw})}); if(!r.ok) return alert('Username taken! Try another, or Login below.'); ME={username,password:pw}; localStorage.setItem('dalicco_user',JSON.stringify(ME)); goInbox(username); }
+async function login(){ let u=clean(document.getElementById('lu').value); let pw=document.getElementById('lpw').value; let r=await fetch(SUPABASE_URL+"/rest/v1/users?username=eq."+u+"&password=eq."+pw,{headers:H}); let j=await r.json(); if(!j.length) return alert('Wrong username/password'); ME={username:u,password:pw}; localStorage.setItem('dalicco_user',JSON.stringify(ME)); goInbox(u); }
+async function loadInbox(){ if(!ME) return; let r=await fetch(SUPABASE_URL+"/rest/v1/messages?to_username=eq."+ME.username+"&order=created_at.desc",{headers:H}); let j=await r.json(); if(!j.length){ document.getElementById('msgs').innerHTML='<p style="text-align:center;margin-top:16px;font-size:18px">No messages yet 😴<br>Share your link to get some!</p>'; return; } document.getElementById('msgs').innerHTML='<h3 style="margin-top:20px">💬 Your messages ('+j.length+')</h3>'+j.map((m,i)=>{ let safe=m.text.replace(/'/g,"\\'").replace(/\n/g,' '); return '<div class="msg"><div class="msgtext">“'+m.text+'”</div><div class="small">'+new Date(m.created_at).toLocaleString()+'</div><button class="green smallbtn" onclick="shareMsg(\''+safe+'\')">↗ Share this to WhatsApp Status</button><button class="purple smallbtn" onclick="copyMsg(\''+safe+'\')">📋 Copy for TikTok / Status</button></div>'; }).join(''); }
 function copyLink(){ let l=makeLink(ME.username); navigator.clipboard.writeText(l); alert('Copied! ✅\n\n'+l); }
 function shareWA(){ let l=makeLink(ME.username); window.open('https://wa.me/?text='+encodeURIComponent('Send me anonymous messages 💙⚡ 👉 '+l+'\n\nFollow Ink & Thoughts 💜 https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D')); }
 function shareTikTok(){ let l=makeLink(ME.username); navigator.clipboard.writeText(l); alert('Copied for TikTok! Go to TikTok > Edit Profile > Bio > Paste'); }
-function shareMsg(text){
- let l=makeLink(ME.username);
- let msg='Someone sent me this on Dalicco NGL 💙⚡\n\n“'+text+'”\n\nSend me yours anonymously 👉 '+l+'\n\nFollow Ink & Thoughts 💜 https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D';
- window.open('https://wa.me/?text='+encodeURIComponent(msg));
-}
-function copyMsg(text){
- let l=makeLink(ME.username);
- let msg='Someone sent me this 💙\n\n“'+text+'”\n\nSend me yours anonymously 👉 '+l;
- navigator.clipboard.writeText(msg); alert('Copied! Paste it on your Status / TikTok 💙\n\n'+msg);
-}
-let saved=localStorage.getItem('dalicco_user');
-if(saved){ try{ ME=JSON.parse(saved); goInbox(ME.username); }catch(e){} }
-let params=new URLSearchParams(location.search);
-let target=params.get('u');
-if(target){
- document.getElementById('main').innerHTML='<div class="card"><h2 style="text-align:center">💙 Send anonymous to @'+target+'</h2><div class="hyper">⚡🔵⚡</div><textarea id="m" rows="4" placeholder="Type your anonymous message..."></textarea><button onclick="sendMsg()">⚡ SEND ANONYMOUSLY ⚡</button><div class="channel"><h3>𝐈𝐧𝐤 & 𝐓𝐡𝐨𝐮𝐠𝐡𝐭𝐬 💜</h3><p>Follow before you go 👀</p><a href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW CHANNEL 💜</a></div><p class="small">Dalicco NGL • 100% Anonymous</p></div>';
-}
-async function sendMsg(){
- let text=document.getElementById('m').value.trim();
- if(!text) return alert('Type a message');
- let r=await fetch(SUPABASE_URL+"/rest/v1/messages",{method:"POST",headers:H,body:JSON.stringify({to_username:target,text})});
- if(r.ok) alert('Sent! 🔥💙'); else alert('Failed');
- document.getElementById('m').value='';
-}
+function shareMsg(text){ let l=makeLink(ME.username); let msg='Someone sent me this on Dalicco NGL 💙⚡\n\n“'+text+'”\n\nSend me yours anonymously 👉 '+l+'\n\nFollow Ink & Thoughts 💜 https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D'; window.open('https://wa.me/?text='+encodeURIComponent(msg)); }
+function copyMsg(text){ let l=makeLink(ME.username); let msg='Someone sent me this 💙\n\n“'+text+'”\n\nSend me yours anonymously 👉 '+l; navigator.clipboard.writeText(msg); alert('Copied! Paste it on your Status / TikTok 💙\n\n'+msg); }
+let saved=localStorage.getItem('dalicco_user'); if(saved){ try{ ME=JSON.parse(saved); goInbox(ME.username); }catch(e){} }
+let params=new URLSearchParams(location.search); let target=params.get('u');
+if(target){ document.getElementById('main').innerHTML='<div class="card"><h2 style="text-align:center">💙 Send anonymous to @'+target+'</h2><div class="hyper">⚡🔵⚡</div><textarea id="m" rows="4" placeholder="Type your anonymous message..."></textarea><button onclick="sendMsg()">⚡ SEND ANONYMOUSLY ⚡</button><div class="channel"><h3>𝐈𝐧𝐤 & 𝐓𝐡𝐨𝐮𝐠𝐡𝐭𝐬 💜</h3><p>Follow before you go 👀</p><a href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW CHANNEL 💜</a></div><p class="small">Dalicco NGL • 100% Anonymous</p></div>'; }
+async function sendMsg(){ let text=document.getElementById('m').value.trim(); if(!text) return alert('Type a message'); let r=await fetch(SUPABASE_URL+"/rest/v1/messages",{method:"POST",headers:H,body:JSON.stringify({to_username:target,text})}); if(r.ok) alert('Sent! 🔥💙'); else alert('Failed'); document.getElementById('m').value=''; }
 </script>
 </body>
-</html> 
+</html>
