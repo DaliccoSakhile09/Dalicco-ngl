@@ -21,13 +21,13 @@ button.smallbtn{padding:11px;font-size:14px}
 .linkbox{background:#020617;border:1px dashed #3b82f6;padding:12px;border-radius:12px;word-break:break-all;text-align:center;font-size:14px}
 .channel{text-align:center;background:#1e1b4b;border:1px solid #7c3aed;padding:14px;border-radius:16px;margin-top:14px}
 .channel a{display:inline-block;background:#7c3aed;color:#fff;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:800;margin-top:8px}
-.tabs{display:flex;gap:8px;justify-content:center;margin:12px 0}
-.tabs button{width:auto;padding:10px 18px;font-size:14px}
-/* NGL STYLE MESSAGE CARD */
 .msg{background:#fff;color:#111;padding:26px 20px;border-radius:24px;margin:16px 0;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .msgtext{font-size:24px;font-weight:800;line-height:1.4;color:#111;word-break:break-word}
 .msglabel{font-size:11px;letter-spacing:2px;font-weight:900;color:#7c3aed;margin-bottom:12px}
 .msgdate{font-size:12px;color:#888;margin-top:12px}
+.stepbox{background:#020617;border:1px solid #334155;padding:14px;border-radius:16px;margin:12px 0;text-align:left}
+.stepbox b{color:#fff}
+.catcard{background:#020617;padding:16px;border-radius:16px;margin:12px 0;text-align:center}
 .hidden{display:none}
 </style>
 </head>
@@ -40,11 +40,19 @@ const H={"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-T
 let ME=JSON.parse(localStorage.getItem('dalicco_user')||'null');
 let params=new URLSearchParams(location.search);
 let target=params.get('u');
+let cat=params.get('c')||'anonymous';
 
-function makeLink(u){ return location.origin+location.pathname+'?u='+u; }
+const CATS={
+  anonymous:{name:'ANONYMOUS MESSAGE', emoji:'💙', color:'#2563eb', prompt:'Send me an anonymous message...', placeholder:'Type your anonymous message...'},
+  rather:{name:'WOULD YOU RATHER', emoji:'🤔', color:'#a855f7', prompt:'Would you rather... ask me!', placeholder:'Would you rather... ?'},
+  threewords:{name:'DESCRIBE IN THREE WORDS', emoji:'✨', color:'#ec4899', prompt:'Describe me in three words', placeholder:'Word 1, Word 2, Word 3...'},
+  change:{name:'WHAT WOULD YOU CHANGE ON ME', emoji:'🪞', color:'#06b6d4', prompt:'Be honest... what would you change on me?', placeholder:'I would change...'}
+};
+
+function makeLink(u,c){ return location.origin+location.pathname+'?u='+u+(c?'&c='+c:''); }
 
 function showMain(){
-  if(ME){ showInbox(); return; }
+  if(ME){ showCategories(); return; }
   document.getElementById('main').innerHTML=`
   <div class="card">
     <h1>DALICCO <span>Q&A</span></h1>
@@ -87,7 +95,7 @@ async function doSignup(){
   let r=await fetch(SUPABASE_URL+"/rest/v1/users",{method:"POST",headers:H,body:JSON.stringify({username:u,password:p})});
   if(!r.ok) return alert('That username is taken, try another');
   ME={username:u,password:p}; localStorage.setItem('dalicco_user',JSON.stringify(ME));
-  showInbox();
+  showCategories();
 }
 
 async function doLogin(){
@@ -97,21 +105,33 @@ async function doLogin(){
   let j=await r.json();
   if(!j.length) return alert('Wrong username or password');
   ME=j[0]; localStorage.setItem('dalicco_user',JSON.stringify(ME));
-  showInbox();
+  showCategories();
 }
 
 function logout(){ localStorage.removeItem('dalicco_user'); ME=null; showMain(); }
 
+// NEW PAGE AFTER LOGIN/SIGNUP - STEPS + 4 CATEGORIES
+function showCategories(){
+  let html='<div class="card"><h1>DALICCO <span>Q&A</span></h1><p style="text-align:center">Welcome @'+ME.username+' 💙</p>';
+  html+='<div class="stepbox"><h3 style="text-align:center;margin:0 0 10px">HOW IT WORKS 👇</h3><p><b>STEP 1 - Pick a category</b><br><span class="small">Choose what you want people to send you</span></p><p><b>STEP 2 - Copy its link</b><br><span class="small">Each category has its own link</span></p><p><b>STEP 3 - Share to Status</b><br><span class="small">Post the link on WhatsApp Status</span></p><p><b>STEP 4 - Reply with a Pic</b><br><span class="small">Tap SHARE PIC in inbox → Post pic → Reply as caption</span></p></div>';
+  html+='<h2 style="margin-top:16px">PICK YOUR CATEGORY</h2>';
+  Object.keys(CATS).forEach(k=>{
+    let c=CATS[k]; let l=makeLink(ME.username,k);
+    html+='<div class="catcard" style="border:1px solid '+c.color+'"><div style="font-size:30px">'+c.emoji+'</div><h3 style="margin:6px 0">'+c.name+'</h3><p class="small" style="margin:4px 0">'+c.prompt+'</p><div class="linkbox" style="font-size:12px">'+l+'</div><button style="background:'+c.color+'" onclick="copyCatLink(\''+k+'\')">📋 COPY LINK</button><button class="green" onclick="shareCatLink(\''+k+'\')">📲 SHARE THIS LINK</button></div>';
+  });
+  html+='<button class="purple" onclick="showInbox()">💬 GO TO INBOX</button><button onclick="logout()" style="background:#334155">LOG OUT</button><div class="channel"><h3>𝐈𝐧𝐤 & 𝐓𝐡𝐨𝐮𝐠𝐡𝐭𝐬 💜</h3><a href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW CHANNEL 💜</a></div></div>';
+  document.getElementById('main').innerHTML=html;
+}
+function copyCatLink(k){ navigator.clipboard.writeText(makeLink(ME.username,k)); alert('Link copied for '+CATS[k].name+' ✅\nPaste it on your Status'); }
+function shareCatLink(k){ let c=CATS[k]; let msg=c.emoji+' '+c.name+' - Dalicco Q&A\n\n'+c.prompt+'\n\n'+makeLink(ME.username,k)+'\n\nFollow Ink & Thoughts:\nhttps://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D'; window.open('https://wa.me/?text='+encodeURIComponent(msg)); }
+
 function showInbox(){
-  let l=makeLink(ME.username);
   document.getElementById('main').innerHTML=`
   <div class="card">
     <h1>DALICCO <span>Q&A</span></h1>
     <p style="text-align:center">Welcome @${ME.username} 💙</p>
-    <div class="linkbox">${l}</div>
-    <button onclick="copyLink()">📋 COPY MY LINK</button>
-    <button class="green" onclick="shareLink()">📲 SHARE LINK TO WHATSAPP</button>
-    <button class="purple" onclick="loadInbox()">🔄 REFRESH INBOX</button>
+    <button class="purple" onclick="showCategories()">🔗 MY CATEGORY LINKS</button>
+    <button class="green" onclick="loadInbox()">🔄 REFRESH INBOX</button>
     <button onclick="logout()" style="background:#334155">LOG OUT</button>
     <div id="msgs"></div>
     <div class="channel"><h3>𝐈𝐧𝐤 & 𝐓𝐡𝐨𝐮𝐠𝐡𝐭𝐬 💜</h3><a href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW CHANNEL 💜</a></div>
@@ -119,60 +139,81 @@ function showInbox(){
   loadInbox();
 }
 
-function copyLink(){ navigator.clipboard.writeText(makeLink(ME.username)); alert('Link copied! Paste it on your Status'); }
-function shareLink(){ let msg='Send me anonymous messages on Dalicco Q&A\n\n'+makeLink(ME.username)+'\n\nNo name. No number. Just honest messages.\n\nFollow Ink & Thoughts:\nhttps://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D'; window.open('https://wa.me/?text='+encodeURIComponent(msg)); }
-
 async function loadInbox(){
   if(!ME) return;
   let r=await fetch(SUPABASE_URL+"/rest/v1/messages?to_username=eq."+ME.username+"&order=created_at.desc",{headers:H});
   let j=await r.json();
-  if(!j.length){ document.getElementById('msgs').innerHTML='<p style="text-align:center;margin-top:16px;font-size:18px">No messages yet 😴<br>Share your link to get some!</p>'; return; }
+  if(!j.length){ document.getElementById('msgs').innerHTML='<p style="text-align:center;margin-top:16px;font-size:18px">No messages yet 😴<br>Share a category link to get some!</p>'; return; }
   document.getElementById('msgs').innerHTML='<h3 style="margin-top:20px;text-align:center">💬 Your messages ('+j.length+')</h3>'+j.map((m)=>{
     let safe=m.text.replace(/'/g,"\\'").replace(/\n/g,' ').replace(/"/g,'');
-    return '<div class="msg"><div class="msglabel">ANONYMOUS • DALICCO Q&A</div><div class="msgtext">'+m.text+'</div><div class="msgdate">'+new Date(m.created_at).toLocaleString()+'</div><button class="green smallbtn" style="margin-top:14px" onclick="downloadPic(\''+safe+'\')">🖼️ DOWNLOAD PIC FOR STATUS</button><button class="purple smallbtn" onclick="replyCaption(\''+safe+'\')">💬 COPY REPLY CAPTION</button></div>';
+    let catInfo=CATS[m.category]||CATS.anonymous;
+    let catName=catInfo.name;
+    let safeCat=catName.replace(/'/g,"\\'");
+    return '<div class="msg"><div class="msglabel">'+catName+' • DALICCO Q&A</div><div class="msgtext">'+m.text+'</div><div class="msgdate">'+new Date(m.created_at).toLocaleString()+'</div><button class="green smallbtn" style="margin-top:14px" onclick="sharePic(\''+safe+'\',\''+safeCat+'\')">📲 SHARE PIC TO WHATSAPP</button><button class="purple smallbtn" onclick="replyCaption(\''+safe+'\')">💬 COPY REPLY CAPTION</button></div>';
   }).join('');
 }
 
-// 1. MAKE THE PIC - ONE BAR, NO LINKS INSIDE
-function downloadPic(text){
+// SHARE PIC STRAIGHT TO WHATSAPP - NO GALLERY, NO LINKS, CATEGORY ON TOP
+async function sharePic(text, category){
+  category=category||'DALICCO Q&A';
   let canvas=document.createElement('canvas'); canvas.width=1080; canvas.height=1350;
   let ctx=canvas.getContext('2d');
-  let grad=ctx.createLinearGradient(0,0,1080,0); grad.addColorStop(0,'#2563eb'); grad.addColorStop(0.5,'#06b6d4'); grad.addColorStop(1,'#a855f7');
-  ctx.fillStyle=grad; ctx.fillRect(0,0,1080,300);
-  ctx.fillStyle='#fff'; ctx.font='900 72px system-ui'; ctx.textAlign='center'; ctx.fillText('DALICCO Q&A',540,130);
-  ctx.font='700 32px system-ui'; ctx.fillText('ANONYMOUS',540,210);
-  ctx.fillStyle='#fff'; ctx.fillRect(0,300,1080,1050);
-  ctx.fillStyle='#111'; ctx.font='800 52px system-ui'; ctx.textAlign='center';
+  let grad=ctx.createLinearGradient(0,0,1080,0); grad.addColorStop(0,'#ec4899'); grad.addColorStop(0.5,'#a855f7'); grad.addColorStop(1,'#7c3aed');
+  ctx.fillStyle=grad; ctx.fillRect(0,0,1080,420);
+  ctx.fillStyle='#fff'; ctx.textAlign='center';
+  let cat=category.toUpperCase();
+  let fs=95; ctx.font='900 '+fs+'px system-ui';
+  while(ctx.measureText(cat).width>920 && fs>40){ fs-=8; ctx.font='900 '+fs+'px system-ui'; }
+  // Wrap category if very long
+  if(ctx.measureText(cat).width>920){
+    let parts=cat.split(' '); let mid=Math.ceil(parts.length/2);
+    ctx.fillText(parts.slice(0,mid).join(' '),540,180);
+    ctx.fillText(parts.slice(mid).join(' '),540,290);
+  } else { ctx.fillText(cat,540,230); }
+  ctx.font='700 30px system-ui'; ctx.fillText('DALICCO Q&A • ANONYMOUS',540,360);
+  ctx.fillStyle='#fff'; ctx.fillRect(0,420,1080,930);
+  ctx.fillStyle='#111'; ctx.font='800 54px system-ui';
   let words=text.split(' '); let lines=[]; let line='';
   words.forEach(w=>{ if(ctx.measureText(line+' '+w).width>880){ lines.push(line); line=w; } else line=line+' '+w; }); lines.push(line);
-  let y=500; lines.slice(0,8).forEach(l=>{ ctx.fillText(l,540,y); y+=75; });
-  let a=document.createElement('a'); a.download='dalicco-qa-status.png'; a.href=canvas.toDataURL('image/png'); a.click();
-  alert('Pic downloaded! ✅\n\n1. Go to WhatsApp Status\n2. Post this PIC\n3. Then tap COPY REPLY CAPTION for your reply');
+  let y=600; lines.slice(0,8).forEach(l=>{ ctx.fillText(l,540,y); y+=78; });
+  canvas.toBlob(async (blob)=>{
+    let file=new File([blob],'dalicco-qa.png',{type:'image/png'});
+    if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+      try{ await navigator.share({files:[file], title:'Dalicco Q&A'}); return; }catch(e){}
+    }
+    let a=document.createElement('a'); a.download='dalicco-qa.png'; a.href=URL.createObjectURL(blob); a.click();
+    alert('Direct share not supported on this browser, pic saved. Post it from Downloads.');
+  },'image/png');
 }
 
-// 2. REPLY AS CAPTION - NO LINKS
 function replyCaption(text){
   let reply=prompt('What do you want to reply to this message?\n\n"'+text+'"\n\nType your reply:');
   if(!reply) return;
   let caption='Reply to anonymous message:\n\n"'+text+'"\n\nMy reply: '+reply;
   navigator.clipboard.writeText(caption);
-  alert('Reply copied! ✅\n\nNow paste it as the CAPTION under your Status pic.\n\nNo links inside - just like NGL.');
+  alert('Reply copied! ✅\n\nPaste it as CAPTION under your Status pic.');
 }
 
 async function sendMsg(){
   let t=document.getElementById('m').value.trim();
   if(!t) return alert('Type a message first');
-  let r=await fetch(SUPABASE_URL+"/rest/v1/messages",{method:"POST",headers:H,body:JSON.stringify({to_username:target,text:t})});
-  if(r.ok){ document.getElementById('main').innerHTML='<div class="card"><h2 style="text-align:center">✅ Sent! 💙</h2><p style="text-align:center">Your anonymous message was sent to @'+target+'</p><button onclick="window.location.href=location.origin+location.pathname">🔗 GET YOUR OWN LINK — SIGN UP FREE</button><div class="channel"><h3>𝐈𝐧𝐤 & 𝐓𝐡𝐨𝐮𝐠𝐡𝐭𝐬 💜</h3><a href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW CHANNEL 💜</a></div></div>'; }
+  let C=CATS[cat]||CATS.anonymous;
+  let r=await fetch(SUPABASE_URL+"/rest/v1/messages",{method:"POST",headers:H,body:JSON.stringify({to_username:target,text:t,category:cat})});
+  if(!r.ok){
+    // Fallback if category column not added yet in Supabase
+    r=await fetch(SUPABASE_URL+"/rest/v1/messages",{method:"POST",headers:H,body:JSON.stringify({to_username:target,text:t})});
+  }
+  if(r.ok){ document.getElementById('main').innerHTML='<div class="card"><h2 style="text-align:center">✅ Sent! 💙</h2><p style="text-align:center">Your '+C.name+' was sent to @'+target+'</p><button onclick="window.location.href=location.origin+location.pathname">🔗 GET YOUR OWN LINK — SIGN UP FREE</button><div class="channel"><h3>𝐈𝐧𝐤 & 𝐓𝐡𝐨𝐮𝐠𝐡𝐭𝐬 💜</h3><a href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW CHANNEL 💜</a></div></div>'; }
   else alert('Failed to send, try again');
 }
 
-// SEND PAGE - WITH GET YOUR OWN LINK UNDER THE BAR
+// SEND PAGE - USES CATEGORY FROM LINK
 if(target){
-  document.getElementById('main').innerHTML='<div class="card"><h2 style="text-align:center">💙 Send anonymous to @'+target+'</h2><div class="hyper">⚡🔵⚡</div><textarea id="m" rows="4" placeholder="Type your anonymous message..."></textarea><button onclick="sendMsg()">⚡ SEND ANONYMOUSLY ⚡</button><button class="purple" onclick="window.location.href=location.origin+location.pathname" style="margin-top:12px">🔗 GET YOUR OWN LINK — SIGN UP FREE</button><p class="small">Tap above to go to Main Menu → SIGN UP → Get your own link like this one</p><div class="channel"><h3>𝐈𝐧𝐤 & 𝐓𝐡𝐨𝐮𝐠𝐡𝐭𝐬 💜</h3><p>Follow before you go 👀</p><a href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW CHANNEL 💜</a></div><p class="small">Dalicco Q&A • 100% Anonymous</p></div>';
+  let C=CATS[cat]||CATS.anonymous;
+  document.getElementById('main').innerHTML='<div class="card"><div style="text-align:center;font-size:44px">'+C.emoji+'</div><h2 style="text-align:center">'+C.name+'</h2><p style="text-align:center">'+C.prompt+'<br>to @'+target+'</p><div class="hyper">⚡🔵⚡</div><textarea id="m" rows="4" placeholder="'+C.placeholder+'"></textarea><button style="background:'+C.color+'" onclick="sendMsg()">⚡ SEND ⚡</button><button class="purple" onclick="window.location.href=location.origin+location.pathname" style="margin-top:12px">🔗 GET YOUR OWN LINK — SIGN UP FREE</button><p class="small">Tap above to go to Main Menu → SIGN UP → Get your own link like this one</p><div class="channel"><h3>𝐈𝐧𝐤 & 𝐓𝐡𝐨𝐮𝐠𝐡𝐭𝐬 💜</h3><p>Follow before you go 👀</p><a href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW CHANNEL 💜</a></div><p class="small">Dalicco Q&A • 100% Anonymous</p></div>';
 } else {
   showMain();
 }
 </script>
 </body>
-</html> 
+</html>
