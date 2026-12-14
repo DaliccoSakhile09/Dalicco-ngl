@@ -186,22 +186,82 @@ async function saveProfile(){
   }catch(e){ alert('Save failed: '+e.message); }
 }
 function copyCatLink(k){ navigator.clipboard.writeText(makeLink(ME.username,k)); alert('Link copied for '+CATS[k].name+' ✅\nPaste it on your Status'); }
-// NEW SHARE - WITH PROFILE, NO CHANNEL LINK
-function shareCatLink(k){
+// NEW SHARE - NAME + BIO + PROFILE PIC AS BANNER PIC, NO IG / TIKTOK / CHANNEL
+async function shareCatLink(k){
   let c=CATS[k];
   let name = ME.display_name || '@'+ME.username;
   let bio = ME.bio || 'Ask me anything, be honest 😏';
-  let socials = '';
-  if(ME.instagram) socials += '📸 IG: @' + ME.instagram.replace('@','') + '\n';
-  if(ME.tiktok) socials += '🎵 TikTok: @' + ME.tiktok.replace('@','') + '\n';
-  let msg = c.emoji + ' ' + c.name + ' - Dalicco Q&A\n\n'
-    + '👤 ' + name + ' (@' + ME.username + ')\n'
-    + bio + '\n'
-    + (socials ? socials + '\n' : '')
-    + c.prompt + '\n\n'
-    + '👇 Tap my link to send yours:\n'
-    + makeLink(ME.username,k);
-  window.open('https://wa.me/?text='+encodeURIComponent(msg));
+  let link = makeLink(ME.username,k);
+  let caption = c.emoji+' '+c.name+' - Dalicco Q&A\n\n👤 '+name+' (@'+ME.username+')\n'+bio+'\n\n'+c.prompt+'\n\n👇 Tap my link to send yours:\n'+link;
+  try{ navigator.clipboard.writeText(caption); }catch(e){}
+  // Build banner pic: profile pic + name + bio + category
+  let canvas=document.createElement('canvas'); canvas.width=1080; canvas.height=1920;
+  let ctx=canvas.getContext('2d');
+  let grad=ctx.createLinearGradient(0,0,1080,1920);
+  grad.addColorStop(0,'#ec4899'); grad.addColorStop(0.5,'#a855f7'); grad.addColorStop(1,'#7c3aed');
+  ctx.fillStyle=grad; ctx.fillRect(0,0,1080,1920);
+  ctx.fillStyle='#fff'; ctx.textAlign='center';
+  ctx.font='800 36px system-ui'; ctx.fillText('DALICCO Q&A',540,110);
+  // Profile pic as banner - circle in middle top
+  async function drawAvatar(){
+    let cx=540, cy=360, r=160;
+    ctx.save(); ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.clip();
+    if(ME.avatar_url){
+      try{
+        let img=new Image(); img.crossOrigin='anonymous';
+        await new Promise((res,rej)=>{ img.onload=res; img.onerror=res; img.src=ME.avatar_url; });
+        if(img.naturalWidth) { ctx.drawImage(img, cx-r, cy-r, r*2, r*2); }
+        else throw new Error('no img');
+      }catch(e){
+        ctx.fillStyle='#1e293b'; ctx.fillRect(cx-r,cy-r,r*2,r*2);
+        ctx.fillStyle='#fff'; ctx.font='900 160px system-ui'; ctx.fillText(name[0].toUpperCase(),cx,cy+55);
+      }
+    } else {
+      ctx.fillStyle='#1e293b'; ctx.fillRect(cx-r,cy-r,r*2,r*2);
+      ctx.fillStyle='#fff'; ctx.font='900 160px system-ui'; ctx.fillText(name[0].toUpperCase(),cx,cy+55);
+    }
+    ctx.restore();
+    ctx.strokeStyle='#fff'; ctx.lineWidth=8; ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.stroke();
+    // Name + Bio
+    ctx.fillStyle='#fff'; ctx.textAlign='center';
+    ctx.font='900 64px system-ui';
+    let dispName = name.length>22 ? name.slice(0,22) : name;
+    ctx.fillText(dispName,540,640);
+    ctx.font='700 32px system-ui'; ctx.fillStyle='rgba(255,255,255,0.9)';
+    ctx.fillText('@'+ME.username,540,690);
+    // Bio - wrap
+    ctx.font='600 34px system-ui'; ctx.fillStyle='#fff';
+    let words=bio.split(' '); let lines=[]; let line='';
+    words.forEach(w=>{ if(ctx.measureText(line+' '+w).width>820){ lines.push(line.trim()); line=w; } else line=line+' '+w; });
+    lines.push(line.trim()); lines=lines.slice(0,3);
+    lines.forEach((l,i)=>{ ctx.fillText(l,540,760+i*46); });
+    // Category card
+    function roundRect(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+    ctx.fillStyle='#fff'; roundRect(90, 960, 900, 520, 48); ctx.fill();
+    ctx.fillStyle='#111'; ctx.textAlign='center';
+    ctx.font='900 58px system-ui';
+    ctx.fillText(c.emoji,540,1060);
+    ctx.font='900 52px system-ui';
+    let catName=c.name;
+    if(ctx.measureText(catName).width>760){ let parts=catName.split(' '); let mid=Math.ceil(parts.length/2); ctx.fillText(parts.slice(0,mid).join(' '),540,1140); ctx.fillText(parts.slice(mid).join(' '),540,1200); }
+    else { ctx.fillText(catName,540,1160); }
+    ctx.font='600 34px system-ui'; ctx.fillStyle='#555';
+    let pWords=c.prompt.split(' '); let pLines=[]; let pLine='';
+    pWords.forEach(w=>{ if(ctx.measureText(pLine+' '+w).width>720){ pLines.push(pLine.trim()); pLine=w; } else pLine=pLine+' '+w; });
+    pLines.push(pLine.trim()); pLines=pLines.slice(0,2);
+    pLines.forEach((l,i)=>{ ctx.fillText(l,540,1300+i*44); });
+    ctx.fillStyle='rgba(255,255,255,0.95)'; ctx.font='800 36px system-ui'; ctx.fillText('👇 Tap my link in Status to send yours',540,1620);
+    ctx.font='800 38px system-ui'; ctx.fillText('Send me anonymous messages 💙',540,1690);
+    canvas.toBlob(async (blob)=>{
+      let file=new File([blob],'dalicco-qa.png',{type:'image/png'});
+      if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+        try{ await navigator.share({files:[file], text:caption, title:'Dalicco Q&A'}); return; }catch(e){ if(e.name==='AbortError') return; }
+      }
+      let a=document.createElement('a'); a.download='dalicco-qa.png'; a.href=URL.createObjectURL(blob); document.body.appendChild(a); a.click(); a.remove();
+      alert('Pic saved ✅ + Caption copied (with your link)!\n\n1. Go to WhatsApp > Status\n2. Add the dalicco-qa.png\n3. Paste caption as your Status text');
+    },'image/png');
+  }
+  drawAvatar();
 }
 function showInbox(){
   document.getElementById('main').innerHTML=`
@@ -295,4 +355,4 @@ if(target){ renderSendPage(); } else { showMain(); }
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('./sw.js'); }
 </script>
 </body>
-</html>
+</html> 
