@@ -1,12 +1,12 @@
 {
-  "name": "Dalicco NGL",
-  "short_name": "Dalicco NGL",
+  "name": "Dalicco Q&A",
+  "short_name": "Dalicco Q&A",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#020617",
   "theme_color": "#2563eb",
-  "description": "Send anonymous messages - Dalicco NGL",
+  "description": "Send anonymous messages - Dalicco Q&A",
   "icons": [
     { "src": "icon.jpg", "sizes": "192x192", "type": "image/jpeg", "purpose": "any" },
     { "src": "icon.jpg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any maskable" }
