@@ -51,6 +51,15 @@ button.smallbtn{padding:10px;font-size:13px;margin-top:6px}
 <p>Follow my WhatsApp Channel for daily thoughts, quotes & vibes</p>
 <a href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW CHANNEL 💜</a>
 </div>
+
+<!-- INSTALL APP UNDER CHANNEL -->
+<div id="installBox" class="card" style="text-align:center; border:2px solid #06b6d4; background:linear-gradient(135deg,#0f172a,#1e40af);">
+  <h3 style="margin:0;">📱 Get The Dalicco NGL App</h3>
+  <p style="color:#93c5fd; font-size:14px; margin:8px 0 12px;">Install it on your home screen - faster, no browser, looks like a real app</p>
+  <button id="installBtn" onclick="installApp()">📲 INSTALL APP 📲</button>
+  <p id="installHint" class="small" style="display:none;">If no popup, tap Chrome ⋮ → Add to Home screen</p>
+</div>
+
 <div id="home" class="card">
 <h3>🚀 Create your link</h3>
 <input id="u" placeholder="username NO spaces e.g daliccosakhile">
@@ -91,6 +100,26 @@ const SUPABASE_URL="https://hcrfeckawlyfwkgkzoap.supabase.co";
 const SUPABASE_KEY="sb_publishable_B3rmED94lK_mn8oToE3-MA_TkMRW-ME";
 const H={"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=representation"};
 let ME=null;
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+async function installApp(){
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    let choice = await deferredPrompt.userChoice;
+    if(choice.outcome === 'accepted'){ alert('Installed! Check your home screen 💙📱'); }
+    deferredPrompt = null;
+  } else {
+    document.getElementById('installHint').style.display = 'block';
+    alert('Tap Chrome ⋮ (3 dots) → Add to Home screen\n\nOr Install app if you see it 💙');
+  }
+}
+window.addEventListener('appinstalled', () => {
+  let b=document.getElementById('installBox'); if(b) b.style.display='none';
+});
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
 function clean(u){ return u.trim().toLowerCase().replace(/\s+/g,'_').replace(/[^a-z0-9_]/g,''); }
 function makeLink(u){ return location.origin+location.pathname+"?u="+encodeURIComponent(u); }
 function goInbox(u){
@@ -162,4 +191,4 @@ async function sendMsg(){
 }
 </script>
 </body>
-</html>
+</html> 
