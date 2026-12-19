@@ -6,7 +6,6 @@
 <title>Dalicco Q&A</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#2563eb">
-<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui;background:#020617;color:#fff;min-height:100vh;padding:16px}
@@ -38,6 +37,10 @@ button.smallbtn{padding:11px;font-size:14px}
 .catbar{padding:16px 10px;text-align:center;cursor:pointer;font-weight:800;font-size:14px;line-height:1.3;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 .catDetail{display:none;padding:0 10px 12px;text-align:center}
 .catDetail.open{display:block}
+.newbox{background:#16a34a;padding:16px;border-radius:16px;text-align:center;margin:12px 0;border:2px solid #fff}
+.newbox h3{margin:0 0 8px}
+.newbox p{margin:0 0 10px;font-size:14px}
+.newbox button{background:#fff;color:#16a34a}
 </style>
 </head>
 <body>
@@ -45,63 +48,33 @@ button.smallbtn{padding:11px;font-size:14px}
 <script>
 const SUPABASE_URL="https://hcrfeckawlyfwkgkzoap.supabase.co";
 const SUPABASE_KEY="sb_publishable_B3rmED94lK_mn8oToE3-MA_TkMRW-ME";
-const ONESIGNAL_APP_ID="71d0360a-ab5d-46e6-a208-302131c3d14c";
 const H={"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=representation"};
+const NEW_SITE="https://daliccosakhile09.github.io";
 let ME=JSON.parse(localStorage.getItem('dalicco_user')||'null');
 let params=new URLSearchParams(location.search);
 let target=params.get('u');
 let cat=params.get('c')||params.get('cat')||'anonymous';
 let TARGET_PROFILE=null;
 let OPEN_CAT=null;
-let OS_READY=false;
-let OS_INSTANCE=null;
 const CATS={
   anonymous:{name:'ANONYMOUS MESSAGE', emoji:'💙', color:'#2563eb', prompt:'Send me an anonymous message...', placeholder:'Type your anonymous message...'},
   rather:{name:'WOULD YOU RATHER', emoji:'🤔', color:'#a855f7', prompt:'Would you rather... ask me!', placeholder:'Would you rather... ?'},
   threewords:{name:'DESCRIBE IN THREE WORDS', emoji:'✨', color:'#ec4899', prompt:'Describe me in three words', placeholder:'Word 1, Word 2, Word 3...'},
   change:{name:'WHAT WOULD YOU CHANGE ON ME', emoji:'🪞', color:'#06b6d4', prompt:'Be honest... what would you change on me?', placeholder:'I would change...'}
 };
-// ONESIGNAL - FIXED: no clash with sw.js, use Deferred properly
-window.OneSignalDeferred = window.OneSignalDeferred || [];
-OneSignalDeferred.push(async function(OneSignal){
-  try{
-    await OneSignal.init({
-      appId: ONESIGNAL_APP_ID,
-      serviceWorkerParam: { scope: './' },
-      serviceWorkerPath: 'OneSignalSDKWorker.js'
-    });
-    OS_INSTANCE = OneSignal;
-    OS_READY = true;
-    console.log('OneSignal ready');
-  }catch(e){ console.log('OneSignal init failed', e); }
-});
-async function enablePush(){
-  if(!OS_READY || !OS_INSTANCE){
-    alert('Push still loading... wait 5 seconds, close and reopen Dalicco, then tap again.\n\nIf it keeps shaking, check that OneSignalSDKWorker.js is in same folder as index.html');
-    return;
-  }
-  try{
-    let OneSignal = OS_INSTANCE;
-    await OneSignal.Notifications.requestPermission();
-    // Wait a bit for subscription to create
-    await new Promise(r=>setTimeout(r,1500));
-    let id = OneSignal.User.PushSubscription.id;
-    if(!id){
-      await new Promise(r=>setTimeout(r,2000));
-      id = OneSignal.User.PushSubscription.id;
-    }
-    if(id && ME){
-      await fetch(SUPABASE_URL+"/rest/v1/users?username=eq."+ME.username,{method:"PATCH",headers:H,body:JSON.stringify({onesignal_id:id})});
-      ME.onesignal_id=id; localStorage.setItem('dalicco_user',JSON.stringify(ME));
-      alert('Notifications ON ✅\nYou will now get pop-ups even when app is closed!');
-    } else if(!id){
-      alert('Permission was blocked.\n\nGo to Chrome > ⋮ > Settings > Site settings > Notifications > Allow for this site, then tap again.');
-    } else if(!ME){
-      alert('Log in first, then tap TURN ON NOTIFICATIONS');
-    }
-  }catch(e){ alert('Push failed: '+e.message); }
+function newBanner(){
+  return '<div class="newbox"><h3>⚠️ NEW DALICCO IS HERE ⚠️</h3><p>Old link has no notifications.<br>Tap below to go to new link with push!</p><button onclick="goNew()">🚀 GO TO NEW DALICCO 🚀</button></div>';
 }
+function goNew(){
+  // Keep their username + category when we send them to new site
+  let u = ME ? ME.username : target;
+  let url = NEW_SITE;
+  if(u){ url += '?u='+u; if(cat && cat!=='anonymous') url += '&c='+cat; }
+  window.location.href = url;
+}
+function enablePush(){ goNew(); }
 function makeLink(u,c){ return location.origin+location.pathname+'?u='+u+(c?'&c='+c:''); }
+function makeNewLink(u,c){ return NEW_SITE+'?u='+u+(c?'&c='+c:''); }
 function avatarHTML(p, size){
   if(p && p.avatar_url) return '<img class="avatar" style="width:'+(size||90)+'px;height:'+(size||90)+'px" src="'+p.avatar_url+'">';
   return '<div class="avatar">'+(p && p.display_name ? p.display_name[0].toUpperCase() : '💙')+'</div>';
@@ -124,6 +97,7 @@ function showMain(){
   if(ME){ showCategories(); return; }
   document.getElementById('main').innerHTML=`
   <div class="card">
+    ${newBanner()}
     <h1>DALICCO <span>Q&A</span></h1>
     <div class="hyper">⚡🔵⚡</div>
     <p style="text-align:center">Send & receive anonymous messages.<br>Make your link, share to Status, reply as a pic.</p>
@@ -136,6 +110,7 @@ function showMain(){
 function showSignup(){
   document.getElementById('main').innerHTML=`
   <div class="card">
+    ${newBanner()}
     <h2>💙 Create your Dalicco Q&A</h2>
     <input id="su_u" placeholder="Choose username e.g da_licco">
     <input id="su_p" type="password" placeholder="Create password">
@@ -146,6 +121,7 @@ function showSignup(){
 function showLogin(){
   document.getElementById('main').innerHTML=`
   <div class="card">
+    ${newBanner()}
     <h2>🔐 Log In</h2>
     <input id="li_u" placeholder="Username">
     <input id="li_p" type="password" placeholder="Password">
@@ -191,13 +167,13 @@ function toggleCat(k){
 }
 function showCategories(){
   let prof = ME;
-  let html='<div class="card"><h1>DALICCO <span>Q&A</span></h1>';
+  let html='<div class="card">'+newBanner()+'<h1>DALICCO <span>Q&A</span></h1>';
   html+='<div class="profilebox">'+avatarHTML(prof)+'<h2 style="margin:4px 0">'+(prof.display_name||'@'+prof.username)+'</h2><p class="small" style="margin:2px 0">@'+prof.username+'</p><p style="font-size:14px;margin:8px 0">'+(prof.bio||'No bio yet — tap EDIT PROFILE to add one 👇')+'</p>'+socialsHTML(prof)+'<button class="purple" onclick="showEditProfile()">✏️ EDIT MY PROFILE</button></div>';
-  html+='<button class="green" onclick="enablePush()">🔔 TURN ON NOTIFICATIONS</button><p class="small">Tap once to get pop-ups even when app is closed</p>';
+  html+='<button class="green" onclick="goNew()">🔔 TURN ON NOTIFICATIONS - GO TO NEW LINK</button><p class="small">Tap it - it will take you to new Dalicco where push works</p>';
   html+='<div class="stepbox"><h3 style="text-align:center;margin:0 0 10px">HOW IT WORKS 👇</h3><p><b>STEP 1 - Pick a category</b><br><span class="small">Tap a bar below</span></p><p><b>STEP 2 - Copy its link</b><br><span class="small">Each category has its own link</span></p><p><b>STEP 3 - Share to Status</b><br><span class="small">Post the link on WhatsApp Status</span></p><p><b>STEP 4 - Reply with a Pic</b><br><span class="small">Tap SHARE PIC in inbox → Post pic → Reply as caption</span></p></div>';
-  html+='<h2 style="margin-top:16px">PICK YOUR CATEGORY</h2><p class="small">Tap a bar to open it 👇</p><div class="catGrid">';
+  html+='<h2 style="margin-top:16px">PICK YOUR CATEGORY</h2><p class="small">Tap a bar to open it 👇 - Links below are NEW links</p><div class="catGrid">';
   Object.keys(CATS).forEach(k=>{
-    let c=CATS[k]; let l=makeLink(ME.username,k);
+    let c=CATS[k]; let l=makeNewLink(ME.username,k);
     html+='<div class="catwrap" id="wrap-'+k+'" style="border-color:'+c.color+'">'
     +'<div class="catbar" onclick="toggleCat(\''+k+'\')"><span style="font-size:26px">'+c.emoji+'</span><span>'+c.name+'</span><span class="arrow" id="arrow-'+k+'">▼</span></div>'
     +'<div class="catDetail" id="detail-'+k+'"><p class="small" style="margin:6px 0">'+c.prompt+'</p><div class="linkbox" style="font-size:11px">'+l+'</div><button style="background:'+c.color+'" onclick="copyCatLink(\''+k+'\')">📋 COPY LINK</button><button class="green" onclick="shareCatLink(\''+k+'\')">📲 SHARE</button></div>'
@@ -210,6 +186,7 @@ function showCategories(){
 function showEditProfile(){
   document.getElementById('main').innerHTML=`
   <div class="card">
+    ${newBanner()}
     <h2>✏️ Edit My Profile</h2>
     <p class="small">This is what people see when they open your link</p>
     <input id="ep_name" placeholder="Display name e.g Dalicco" value="${(ME.display_name||'').replace(/"/g,'')}">
@@ -230,12 +207,12 @@ async function saveProfile(){
     ME={...ME,...body}; localStorage.setItem('dalicco_user',JSON.stringify(ME)); alert('Profile saved ✅'); showCategories();
   }catch(e){ alert('Save failed: '+e.message); }
 }
-function copyCatLink(k){ navigator.clipboard.writeText(makeLink(ME.username,k)); alert('Link copied for '+CATS[k].name+' ✅\nPaste it on your Status'); }
+function copyCatLink(k){ navigator.clipboard.writeText(makeNewLink(ME.username,k)); alert('NEW link copied for '+CATS[k].name+' ✅\nThis is the new link with notifications - paste it on your Status'); }
 async function shareCatLink(k){
   let c=CATS[k];
   let name = ME.display_name || '@'+ME.username;
   let bio = ME.bio || 'Ask me anything, be honest 😏';
-  let link = makeLink(ME.username,k);
+  let link = makeNewLink(ME.username,k);
   let caption = link;
   try{ navigator.clipboard.writeText(caption); }catch(e){}
   let canvas=document.createElement('canvas'); canvas.width=1080; canvas.height=1920;
@@ -303,6 +280,7 @@ async function shareCatLink(k){
 function showInbox(){
   document.getElementById('main').innerHTML=`
   <div class="card">
+    ${newBanner()}
     <h1>DALICCO <span>Q&A</span></h1>
     <p style="text-align:center">Welcome @${ME.username} 💙</p>
     <button class="purple" onclick="showCategories()">🔗 MY CATEGORY LINKS</button>
@@ -351,7 +329,7 @@ async function sharePic(text, category){
   lines.forEach((l,i)=>{ ctx.fillText(l,540,startY + i*85); });
   canvas.toBlob(async (blob)=>{
     let file=new File([blob],'dalicco-qa.png',{type:'image/png'});
-    let caption=makeLink(ME.username,cat);
+    let caption=makeNewLink(ME.username,cat);
     try{ navigator.clipboard.writeText(caption); }catch(e){}
     if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file], text:caption, title:'Dalicco Q&A'}); return; }catch(e){ if(e.name==='AbortError') return; } }
     let a=document.createElement('a'); a.download='dalicco-qa.png'; a.href=URL.createObjectURL(blob); document.body.appendChild(a); a.click(); a.remove();
@@ -372,7 +350,7 @@ async function sendMsg(){
     let r=await fetch(SUPABASE_URL+"/rest/v1/messages",{method:"POST",headers:H,body:JSON.stringify({to_username:target,text:t,category:cat})});
     if(!r.ok){ r=await fetch(SUPABASE_URL+"/rest/v1/messages",{method:"POST",headers:H,body:JSON.stringify({to_username:target,message:t,category:cat})}); }
     if(!r.ok){ r=await fetch(SUPABASE_URL+"/rest/v1/messages",{method:"POST",headers:H,body:JSON.stringify({to_username:target,text:t})}); }
-    if(r.ok){ document.getElementById('main').innerHTML='<div class="card"><h2 style="text-align:center">✅ Sent! 💙</h2><p style="text-align:center">Your '+C.name+' was sent to @'+target+'</p><button onclick="window.location.href=location.origin+location.pathname">🔗 GET YOUR OWN LINK — SIGN UP FREE</button><div class="channel"><h3>𝐈𝐧𝐤 & 𝐓𝐡𝐨𝐮𝐠𝐡𝐭𝐬 💜</h3><a href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW CHANNEL 💜</a></div></div>'; }
+    if(r.ok){ document.getElementById('main').innerHTML='<div class="card">'+newBanner()+'<h2 style="text-align:center">✅ Sent! 💙</h2><p style="text-align:center">Your '+C.name+' was sent to @'+target+'</p><button onclick="goNew()">🔗 GET YOUR OWN LINK — SIGN UP FREE</button><div class="channel"><h3>𝐈𝐧𝐤 & 𝐓𝐡𝐨𝐮𝐠𝐡𝐭𝐬 💜</h3><a href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW CHANNEL 💜</a></div></div>'; }
     else alert('Failed to send, try again: '+await r.text());
   }catch(e){ alert('Failed to send: '+e.message); }
 }
@@ -381,9 +359,9 @@ async function renderSendPage(){
   let p = await getProfile(target); TARGET_PROFILE=p;
   let profileHTML = '';
   if(p){ profileHTML = '<div class="profilebox">'+avatarHTML(p)+'<h2 style="margin:4px 0">'+(p.display_name||'@'+p.username)+'</h2><p class="small" style="margin:2px 0">@'+p.username+'</p><p style="font-size:14px;margin:8px 0">'+(p.bio||'')+'</p>'+socialsHTML(p)+'</div>'; }
-  document.getElementById('main').innerHTML='<div class="card">'+profileHTML+'<div style="text-align:center;font-size:44px">'+C.emoji+'</div><h2 style="text-align:center">'+C.name+'</h2><p style="text-align:center">'+C.prompt+'<br>to @'+target+'</p><div class="hyper">⚡🔵⚡</div><textarea id="m" rows="4" placeholder="'+C.placeholder+'"></textarea><button style="background:'+C.color+'" onclick="sendMsg()">⚡ SEND ⚡</button><button class="purple" onclick="window.location.href=location.origin+location.pathname" style="margin-top:12px">🔗 GET YOUR OWN LINK — SIGN UP FREE</button><p class="small">Tap above to go to Main Menu → SIGN UP → Get your own link like this one</p><div class="channel"><h3>𝐈𝐧𝐤 & 𝐓𝐡𝐨𝐮𝐠𝐡𝐭𝐬 💜</h3><p>Follow before you go 👀</p><a href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW CHANNEL 💜</a></div><p class="small">Dalicco Q&A • 100% Anonymous</p></div>';
+  document.getElementById('main').innerHTML='<div class="card">'+newBanner()+profileHTML+'<div style="text-align:center;font-size:44px">'+C.emoji+'</div><h2 style="text-align:center">'+C.name+'</h2><p style="text-align:center">'+C.prompt+'<br>to @'+target+'</p><div class="hyper">⚡🔵⚡</div><textarea id="m" rows="4" placeholder="'+C.placeholder+'"></textarea><button style="background:'+C.color+'" onclick="sendMsg()">⚡ SEND ⚡</button><button class="purple" onclick="goNew()" style="margin-top:12px">🔗 GET YOUR OWN LINK — SIGN UP FREE</button><p class="small">Tap above to go to NEW Dalicco → SIGN UP → Get your own link</p><div class="channel"><h3>𝐈𝐧𝐤 & 𝐓𝐡𝐨𝐮𝐠𝐡𝐭𝐬 💜</h3><p>Follow before you go 👀</p><a href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW CHANNEL 💜</a></div><p class="small">Dalicco Q&A • 100% Anonymous</p></div>';
 }
 if(target){ renderSendPage(); } else { showMain(); }
 </script>
 </body>
-</html> 
+</html>
